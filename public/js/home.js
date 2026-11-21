@@ -1,6 +1,6 @@
 // FUNCIONES BASE.
 import { requestWithAuth, renderComment } from "./base.js";
-import { renderPosts, renderSinglePost, handleLike, handleDelete, handleShare } from "./posts.js";
+import { renderPosts, renderSinglePost, refreshPost, handleLike, handleDelete, handleShare } from "./posts.js";
 
 // VARIABLES
 
@@ -263,13 +263,13 @@ async function handlePostActions(e) {
     }
 }
 
-// Función que refresca el post después de una acción en la ventana modal.
-async function refreshPost(postId) {
-    // Llamado a función que carga el post.
-    const post = await loadPost(postId);
-    // Llamado a la función que renderiza el post.
-    renderSinglePost(postContainer, post);
-}
+// // Función que refresca el post después de una acción en la ventana modal.
+// async function refreshPost(postId) {
+//     // Llamado a función que carga el post.
+//     const post = await loadPost(postId);
+//     // Llamado a la función que renderiza el post.
+//     renderSinglePost(postContainer, post);
+// }
 
 // // Función que hace la petición para eliminar un post.
 // async function handleDelete(postId) {
@@ -423,7 +423,6 @@ async function loadPost(postId) {
     } catch (error) {
         console.error(error);
     }
-
 }
 
 // Función que carga los comentarios.

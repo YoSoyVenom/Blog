@@ -81,6 +81,14 @@ export function renderSinglePost(container, post) {
 // FUNCIONALIDAD DE LOS POSTS.
 //
 
+// Función que refresca el post después de una acción en la ventana modal.
+export async function refreshPost(postId) {
+    // Llamado a función que carga el post.
+    const post = await loadPost(postId);
+    // Llamado a la función que renderiza el post.
+    renderSinglePost(postContainer, post);
+}
+
 // Función que hace la petición para eliminar un post.
 export async function handleDelete(postId) {
     const url = "/posts";
