@@ -186,3 +186,29 @@ export async function handleShare(postId) {
         console.log(error.message);
     }
 }
+
+// Función que obtiene el post.
+export async function loadPost(postId) {
+    // URL para hacer la petición con el parámetro de consulta postId.
+    const url = `/posts/${postId}`;
+
+    try {
+        const response = await fetch(url, {
+            method: "GET"
+        });
+
+        const post = await response.json();
+
+        if (response.ok) {
+            // Retorna el post obtenido.
+            return post;
+        } else if (response.status === 401) {
+            // Llamado a función base que válida la sesión del usuario.
+            await requestWithAuth();
+            // Nuevo llamado a la función si se pudo autenticar.
+            return loadPost(postId);
+        }
+    } catch (error) {
+        console.error(error);
+    }
+}
