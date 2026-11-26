@@ -469,14 +469,6 @@ export function renderComments(comments) {
     }
 }
 
-// Función que abre la ventana modal.
-export function openModalComments() {
-    // Agrega la clase que coloca display: flex;
-    modalComments.classList.remove("main__modal-close");
-    // Modifica la variable global de openModal.
-    openModal = true;
-}
-
 // Función que cierra la ventana modal.
 btnCloseModal.addEventListener("click", () => {
     // Agrega la clase que coloca display: flex;

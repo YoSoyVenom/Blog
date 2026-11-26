@@ -46,3 +46,11 @@ export async function loadComments(postId) {
         console.error(error);
     }
 }
+
+// Función que abre la ventana modal.
+function openModalComments() {
+    // Agrega la clase que coloca display: flex;
+    modalComments.classList.remove("main__modal-close");
+    // Modifica la variable global de openModal.
+    openModal = true;
+}
