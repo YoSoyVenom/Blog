@@ -2,6 +2,8 @@ import { loadPost, renderSinglePost,  } from "./posts.js";
 import { renderComments } from "./home.js";
 import { openModalComments } from "./home.js";
 
+let currentPostId = null;
+
 // Función que maneja los comentarios.
 export async function handleComments(postId) {
     // Actualización a currentPostId.
