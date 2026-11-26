@@ -1,6 +1,7 @@
 // FUNCIONES BASE.
 import { requestWithAuth, renderComment } from "./base.js";
-import { renderPosts, renderSinglePost, refreshPost, handleLike, handleDelete, handleShare, loadPost } from "./posts.js";
+import { renderPosts, refreshPost, handleLike, handleDelete, handleShare } from "./posts.js";
+import { handleComments } from "./comments.js";
 
 // VARIABLES
 
@@ -380,24 +381,24 @@ async function handlePostActions(e) {
 //     }
 // }
 
-// Función que maneja los comentarios.
-async function handleComments(postId) {
-    // Actualización a currentPostId.
-    currentPostId = postId;
-    // LLamado a funciones para obtener los datos.
-    const [post, comments] = await Promise.all([
-        // Llamado a función que carga el post.
-        loadPost(postId),
-        // Llamado a función que carga los comentarios.
-        loadComments(postId)
-    ]);
-    // Llamado a la función que renderiza el post.
-    renderSinglePost(postContainer, post);
-    // Llamado a la función que renderiza los comentarios.
-    renderComments(comments);
-    // LLamado a la función que abre la ventana modal.
-    openModalComments();
-}
+// // Función que maneja los comentarios.
+// async function handleComments(postId) {
+//     // Actualización a currentPostId.
+//     currentPostId = postId;
+//     // LLamado a funciones para obtener los datos.
+//     const [post, comments] = await Promise.all([
+//         // Llamado a función que carga el post.
+//         loadPost(postId),
+//         // Llamado a función que carga los comentarios.
+//         loadComments(postId)
+//     ]);
+//     // Llamado a la función que renderiza el post.
+//     renderSinglePost(postContainer, post);
+//     // Llamado a la función que renderiza los comentarios.
+//     renderComments(comments);
+//     // LLamado a la función que abre la ventana modal.
+//     openModalComments();
+// }
 
 // // Función que obtiene el post.
 // async function loadPost(postId) {
@@ -426,7 +427,7 @@ async function handleComments(postId) {
 // }
 
 // Función que carga los comentarios.
-async function loadComments(postId) {
+export async function loadComments(postId) {
     // URL para hacer la petición con el parámetro de consulta postId.
     const url = `/comments/${postId}`;
 
@@ -452,7 +453,7 @@ async function loadComments(postId) {
 }
 
 // Función que renderiza los comentarios.
-function renderComments(comments) {
+export function renderComments(comments) {
     try {
 
         // Borra el contenido del contenedor de posts.
@@ -469,7 +470,7 @@ function renderComments(comments) {
 }
 
 // Función que abre la ventana modal.
-function openModalComments() {
+export function openModalComments() {
     // Agrega la clase que coloca display: flex;
     modalComments.classList.remove("main__modal-close");
     // Modifica la variable global de openModal.

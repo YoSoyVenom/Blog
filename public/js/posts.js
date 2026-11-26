@@ -1,4 +1,5 @@
 import { requestWithAuth, copyToClipboard } from "./base.js";
+import { loadComments, renderComments, openModalComments } from "./home.js";
 
 // Función que renderiza un post.
 export function renderPost(container, post) {
