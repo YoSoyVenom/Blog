@@ -1,7 +1,7 @@
 // FUNCIONES BASE.
 import { requestWithAuth, renderComment } from "./base.js";
 import { renderPosts, refreshPost, handleLike, handleDelete, handleShare } from "./posts.js";
-import { handleComments } from "./comments.js";
+import { handleComments, refreshComments } from "./comments.js";
 
 // VARIABLES
 
@@ -658,13 +658,13 @@ async function loadReplies(commentId) {
     }
 }
 
-// Función que refresca los comentarios después de alguna acción.
-async function refreshComments() {
-    // Llamado a función que obtiene los comentarios.
-    const comments = await loadComments(currentPostId);
-    // Llamado a función que renderiza los comentarios.
-    renderComments(comments);
-}
+// // Función que refresca los comentarios después de alguna acción.
+// async function refreshComments() {
+//     // Llamado a función que obtiene los comentarios.
+//     const comments = await loadComments(currentPostId);
+//     // Llamado a función que renderiza los comentarios.
+//     renderComments(comments);
+// }
 
 commentSend.addEventListener("click", createComment);
 

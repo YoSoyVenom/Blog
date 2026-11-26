@@ -54,3 +54,11 @@ function openModalComments() {
     // Modifica la variable global de openModal.
     openModal = true;
 }
+
+// Función que refresca los comentarios después de alguna acción.
+export async function refreshComments() {
+    // Llamado a función que obtiene los comentarios.
+    const comments = await loadComments(currentPostId);
+    // Llamado a función que renderiza los comentarios.
+    renderComments(comments);
+}
