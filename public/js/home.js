@@ -1,7 +1,7 @@
 // FUNCIONES BASE.
-import { requestWithAuth, renderComment } from "./base.js";
+import { requestWithAuth } from "./base.js";
 import { renderPosts, refreshPost, handleLike, handleDelete, handleShare } from "./posts.js";
-import { handleComments, refreshComments } from "./comments.js";
+import { handleComments, refreshComments, renderComment } from "./comments.js";
 
 // VARIABLES
 
@@ -261,23 +261,6 @@ async function handlePostActions(e) {
 
         default:
             console.log("Acción no reconocida");
-    }
-}
-
-// Función que renderiza los comentarios.
-export function renderComments(comments) {
-    try {
-
-        // Borra el contenido del contenedor de posts.
-        commentsFeed.innerHTML = "";
-
-        // Bucle que itera los datos y renderiza los datos en html.
-        for (const comment of comments) {
-            // LLamado a la función que renderiza el post. 
-            renderComment(commentsFeed, comment);
-        }
-    } catch (error) {
-        console.error(error);
     }
 }
 
