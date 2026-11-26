@@ -426,31 +426,31 @@ async function handlePostActions(e) {
 //     }
 // }
 
-// Función que carga los comentarios.
-export async function loadComments(postId) {
-    // URL para hacer la petición con el parámetro de consulta postId.
-    const url = `/comments/${postId}`;
+// // Función que carga los comentarios.
+// export async function loadComments(postId) {
+//     // URL para hacer la petición con el parámetro de consulta postId.
+//     const url = `/comments/${postId}`;
 
-    try {
-        const response = await fetch(url, {
-            method: "GET"
-        });
+//     try {
+//         const response = await fetch(url, {
+//             method: "GET"
+//         });
 
-        const comments = await response.json();
+//         const comments = await response.json();
 
-        if (response.ok) {
-            // Retorna un objeto con los comentarios.
-            return comments;
-        } else if (response.status === 401) {
-            // Llamado a función base que válida la sesión del usuario.
-            await requestWithAuth();
-            // Nuevo llamado a la función si se pudo autenticar.
-            return loadComments(postId);
-        }
-    } catch (error) {
-        console.error(error);
-    }
-}
+//         if (response.ok) {
+//             // Retorna un objeto con los comentarios.
+//             return comments;
+//         } else if (response.status === 401) {
+//             // Llamado a función base que válida la sesión del usuario.
+//             await requestWithAuth();
+//             // Nuevo llamado a la función si se pudo autenticar.
+//             return loadComments(postId);
+//         }
+//     } catch (error) {
+//         console.error(error);
+//     }
+// }
 
 // Función que renderiza los comentarios.
 export function renderComments(comments) {

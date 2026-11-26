@@ -1,5 +1,4 @@
 import { loadPost, renderSinglePost,  } from "./posts.js";
-import { loadComments } from "./home.js";
 import { renderComments } from "./home.js";
 import { openModalComments } from "./home.js";
 
@@ -20,4 +19,30 @@ export async function handleComments(postId) {
     renderComments(comments);
     // LLamado a la función que abre la ventana modal.
     openModalComments();
+}
+
+// Función que carga los comentarios.
+export async function loadComments(postId) {
+    // URL para hacer la petición con el parámetro de consulta postId.
+    const url = `/comments/${postId}`;
+
+    try {
+        const response = await fetch(url, {
+            method: "GET"
+        });
+
+        const comments = await response.json();
+
+        if (response.ok) {
+            // Retorna un objeto con los comentarios.
+            return comments;
+        } else if (response.status === 401) {
+            // Llamado a función base que válida la sesión del usuario.
+            await requestWithAuth();
+            // Nuevo llamado a la función si se pudo autenticar.
+            return loadComments(postId);
+        }
+    } catch (error) {
+        console.error(error);
+    }
 }
