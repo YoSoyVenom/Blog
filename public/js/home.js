@@ -35,8 +35,6 @@ const btnCancelar = document.getElementById("main__cancelar");
 // Elemento html que contiene los posts.
 const postsFeed = document.getElementById("posts-feed");
 
-// Elemento html de la ventana modal.
-const modalComments = document.getElementById("main__modal");
 // Elemento html que guarda el post en la ventana modal.
 const postContainer = document.getElementById("post__container");
 // Elemento html que contiene los comentarios.
@@ -263,14 +261,6 @@ async function handlePostActions(e) {
             console.log("Acción no reconocida");
     }
 }
-
-// Función que cierra la ventana modal.
-btnCloseModal.addEventListener("click", () => {
-    // Agrega la clase que coloca display: flex;
-    modalComments.classList.add("main__modal-close");
-    // Modifica la variable global de openModal.
-    openModal = false;
-});
 
 // Captura cualquier evento click sobre un boton con la clase btn-action.
 commentsFeed.addEventListener("click", async (e) => {

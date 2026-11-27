@@ -1,8 +1,15 @@
 import { loadPost, renderSinglePost,  } from "./posts.js";
-import { renderComments } from "./home.js";
-import { openModalComments } from "./home.js";
 
 let currentPostId = null;
+
+// Elemento html de la ventana modal.
+const modalComments = document.getElementById("main__modal");
+// Elemento html que guarda el post en la ventana modal.
+const postContainer = document.getElementById("post__container");
+// Elemento html que contiene los comentarios.
+const commentsFeed = document.getElementById("comments__feed");
+// Elemento html que cierra la ventana modal.
+const btnCloseModal = document.getElementById("btn-close");
 
 // Función que maneja los comentarios.
 export async function handleComments(postId) {
@@ -56,6 +63,14 @@ function openModalComments() {
     // Modifica la variable global de openModal.
     openModal = true;
 }
+
+// Función que cierra la ventana modal.
+btnCloseModal.addEventListener("click", () => {
+    // Agrega la clase que coloca display: flex;
+    modalComments.classList.add("main__modal-close");
+    // Modifica la variable global de openModal.
+    openModal = false;
+});
 
 // Función que refresca los comentarios después de alguna acción.
 export async function refreshComments() {
