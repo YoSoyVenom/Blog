@@ -60,16 +60,14 @@ export async function loadComments(postId) {
 function openModalComments() {
     // Agrega la clase que coloca display: flex;
     modalComments.classList.remove("main__modal-close");
-    // Modifica la variable global de openModal.
-    openModal = true;
 }
 
 // Función que cierra la ventana modal.
 btnCloseModal.addEventListener("click", () => {
     // Agrega la clase que coloca display: flex;
     modalComments.classList.add("main__modal-close");
-    // Modifica la variable global de openModal.
-    openModal = false;
+    // Modifica la variable global de currentPostId.
+    currentPostId = null;
 });
 
 // Función que refresca los comentarios después de alguna acción.
@@ -149,4 +147,17 @@ export function renderComment(container, comment) {
     `;
     // Agrega el elemento html al contenedor de posts.
     container.appendChild(newThread);
+}
+
+// Función que valida las acciones en el post de la ventana modal.
+export async function refreshModalPost(postId){
+    // Valida que el post actual sea igual al post sobre el que se trabaja en posts.js
+    if(currentPostId !== postId){
+        return;
+    }
+
+    // Carga el post.
+    const post = await loadPost(postId);
+    // Renderiza el post.
+    renderSinglePost(postContainer, post);
 }

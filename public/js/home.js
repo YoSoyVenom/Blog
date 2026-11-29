@@ -39,8 +39,6 @@ const postsFeed = document.getElementById("posts-feed");
 const postContainer = document.getElementById("post__container");
 // Elemento html que contiene los comentarios.
 const commentsFeed = document.getElementById("comments__feed");
-// Elemento html que cierra la ventana modal.
-const btnCloseModal = document.getElementById("btn-close");
 // Elemento html que tiene el contenido del comentario.
 const textoComentario = document.getElementById("texto_comentario");
 // Elemento html que envía la petición al BackEnd para crear un comentario.
