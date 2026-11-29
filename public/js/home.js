@@ -1,13 +1,12 @@
 // FUNCIONES BASE.
 import { requestWithAuth } from "./base.js";
-import { renderPosts, refreshPost, handleLike, handleDelete, handleShare } from "./posts.js";
-import { handleComments, refreshComments, renderComment } from "./comments.js";
+import { renderPosts, handleLike, handleDelete, handleShare } from "./posts.js";
+import { handleComments, refreshComments, refreshModalPost, renderComment } from "./comments.js";
 
 // VARIABLES
 
 // Variable global.
 let currentPostId = null;
-let openModal = false;
 let replyingToCommentId = null;
 let expandedCommentId = null;
 
@@ -231,20 +230,16 @@ async function handlePostActions(e) {
             await handleDelete(postId);
             // Llamado a la función que carga los posts.
             await loadPosts();
-            if (openModal) {
-                // Llamado a función que refresca el post.
-                await refreshPost(postId);
-            }
+            // Función de comments para validar si se está en una ventana modal.
+            await refreshModalPost(postId);
             break;
         case "like":
             // Llamado a función que maneja un like dado a un post.
             await handleLike(postId);
             // Llamado a la función que carga los posts.
             await loadPosts();
-            if (openModal) {
-                // Llamado a función que refresca el post.
-                await refreshPost(postId);
-            }
+            // Función de comments para validar si se está en una ventana modal.
+            await refreshModalPost(postId);
             break;
         case "share":
             // Llamado a función que comparte la publicación.
