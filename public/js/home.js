@@ -1,7 +1,7 @@
 // FUNCIONES BASE.
 import { requestWithAuth } from "./base.js";
 import { renderPosts, handleLike, handleDelete, handleShare } from "./posts.js";
-import { handleComments, refreshComments, refreshModalPost, renderComment } from "./comments.js";
+import { handleComments, refreshComments, refreshModalPost, renderComment, handleCommentAnswer } from "./comments.js";
 
 // VARIABLES
 
@@ -306,24 +306,24 @@ commentsFeed.addEventListener("click", async (e) => {
     }
 });
 
-// Función que maneja la respuesta a un comentario.
-function handleCommentAnswer(commentId) {
-    // Buscar el hilo del comentario.
-    const thread = document
-        .querySelector(`[data-comment-id="${commentId}"]`)
-        .closest(".comment__thread");
-    // Contenedor que contiene el nombre de usuario.
-    const usernameContainer = thread.querySelector(".comment-card__name");
-    // Remueve la clase que oculta a la respuesta.
-    replyInfo.classList.remove("hidden");
-    // Obtiene y agrega el nombre de usuario al contenedor de usuario en la respuesta.
-    replyUsername.textContent = usernameContainer.textContent.trim();
-    // Actualiza la variable replyingToCommentId.
-    replyingToCommentId = commentId;
-    // Activa el textarea para escribir.
-    textoComentario.focus();
+// // Función que maneja la respuesta a un comentario.
+// function handleCommentAnswer(commentId) {
+//     // Buscar el hilo del comentario.
+//     const thread = document
+//         .querySelector(`[data-comment-id="${commentId}"]`)
+//         .closest(".comment__thread");
+//     // Contenedor que contiene el nombre de usuario.
+//     const usernameContainer = thread.querySelector(".comment-card__name");
+//     // Remueve la clase que oculta a la respuesta.
+//     replyInfo.classList.remove("hidden");
+//     // Obtiene y agrega el nombre de usuario al contenedor de usuario en la respuesta.
+//     replyUsername.textContent = usernameContainer.textContent.trim();
+//     // Actualiza la variable replyingToCommentId.
+//     replyingToCommentId = commentId;
+//     // Activa el textarea para escribir.
+//     textoComentario.focus();
 
-}
+// }
 
 // Función que maneja un like dado a un comentario.
 async function handleCommentLike(commentId) {

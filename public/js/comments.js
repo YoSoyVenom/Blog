@@ -1,6 +1,7 @@
 import { loadPost, renderSinglePost,  } from "./posts.js";
 
 let currentPostId = null;
+let replyingToCommentId = null;
 
 // Elemento html de la ventana modal.
 const modalComments = document.getElementById("main__modal");
@@ -10,6 +11,11 @@ const postContainer = document.getElementById("post__container");
 const commentsFeed = document.getElementById("comments__feed");
 // Elemento html que cierra la ventana modal.
 const btnCloseModal = document.getElementById("btn-close");
+
+// Elemento que muestra la información del comentario al que se responde.
+const replyInfo = document.querySelector(".comment__reply-info");
+// Nombre de usuario cuando se esta respondiendo.
+const replyUsername = document.getElementById("reply-username");
 
 // Función que maneja los comentarios.
 export async function handleComments(postId) {
@@ -160,4 +166,27 @@ export async function refreshModalPost(postId){
     const post = await loadPost(postId);
     // Renderiza el post.
     renderSinglePost(postContainer, post);
+}
+
+
+
+
+
+// Función que maneja la respuesta a un comentario.
+export function handleCommentAnswer(commentId) {
+    // Buscar el hilo del comentario.
+    const thread = document
+        .querySelector(`[data-comment-id="${commentId}"]`)
+        .closest(".comment__thread");
+    // Contenedor que contiene el nombre de usuario.
+    const usernameContainer = thread.querySelector(".comment-card__name");
+    // Remueve la clase que oculta a la respuesta.
+    replyInfo.classList.remove("hidden");
+    // Obtiene y agrega el nombre de usuario al contenedor de usuario en la respuesta.
+    replyUsername.textContent = usernameContainer.textContent.trim();
+    // Actualiza la variable replyingToCommentId.
+    replyingToCommentId = commentId;
+    // Activa el textarea para escribir.
+    textoComentario.focus();
+
 }
