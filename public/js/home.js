@@ -383,32 +383,32 @@ async function handleCommentDelete(commentId) {
     }
 }
 
-// Función que carga las respuestas de un comentario.
-async function loadReplies(commentId) {
-    const url = `/comments/${commentId}/answers`;
+// // Función que carga las respuestas de un comentario.
+// async function loadReplies(commentId) {
+//     const url = `/comments/${commentId}/answers`;
 
-    try {
-        const response = await fetch(url, {
-            method: "GET"
-        });
+//     try {
+//         const response = await fetch(url, {
+//             method: "GET"
+//         });
 
-        const answers = await response.json();
+//         const answers = await response.json();
 
-        if (response.ok) {
-            // Retorna un objeto con las respuestas.
-            return answers;
-        } else if (response.status === 401) {
-            // Llamado a función base que válida la sesión del usuario.
-            await requestWithAuth();
-            // Nuevo llamado a la función si se pudo autenticar.
-            return loadReplies(commentId);
-        }
-    } catch (error) {
-        console.error(error);
-    }
-}
+//         if (response.ok) {
+//             // Retorna un objeto con las respuestas.
+//             return answers;
+//         } else if (response.status === 401) {
+//             // Llamado a función base que válida la sesión del usuario.
+//             await requestWithAuth();
+//             // Nuevo llamado a la función si se pudo autenticar.
+//             return loadReplies(commentId);
+//         }
+//     } catch (error) {
+//         console.error(error);
+//     }
+// }
 
-commentSend.addEventListener("click", createComment);
+// commentSend.addEventListener("click", createComment);
 
 // // Función que hace la petición de crear un comentario.
 // async function createComment(e) {
