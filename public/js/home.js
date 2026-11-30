@@ -348,40 +348,40 @@ commentsFeed.addEventListener("click", async (e) => {
 //     }
 // }
 
-// Función que manejaja eliminación de comentarios.
-async function handleCommentDelete(commentId) {
-    const url = "/comments";
+// // Función que manejaja eliminación de comentarios.
+// async function handleCommentDelete(commentId) {
+//     const url = "/comments";
 
-    const credenciales = {
-        commentId: commentId
-    }
+//     const credenciales = {
+//         commentId: commentId
+//     }
 
-    try {
-        const response = await fetch(url, {
-            method: "DELETE",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            credentials: "include",
-            body: JSON.stringify(credenciales)
-        });
+//     try {
+//         const response = await fetch(url, {
+//             method: "DELETE",
+//             headers: {
+//                 "Content-Type": "application/json"
+//             },
+//             credentials: "include",
+//             body: JSON.stringify(credenciales)
+//         });
 
-        const data = await response.json();
+//         const data = await response.json();
 
-        if (response.ok) {
-            return refreshComments();
-        } else if (response.status === 401) {
-            // Llamado a función base que válida la sesión del usuario.
-            await requestWithAuth();
-            // Vuelve a llamar la función.
-            return handleCommentDelete(commentId);
-        } else if (response.status === 404) {
-            console.log(data.message);
-        }
-    } catch (error) {
-        console.error(data.message);
-    }
-}
+//         if (response.ok) {
+//             return refreshComments();
+//         } else if (response.status === 401) {
+//             // Llamado a función base que válida la sesión del usuario.
+//             await requestWithAuth();
+//             // Vuelve a llamar la función.
+//             return handleCommentDelete(commentId);
+//         } else if (response.status === 404) {
+//             console.log(data.message);
+//         }
+//     } catch (error) {
+//         console.error(data.message);
+//     }
+// }
 
 // // Función que carga las respuestas de un comentario.
 // async function loadReplies(commentId) {
