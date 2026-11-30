@@ -133,50 +133,6 @@ postsFeed.addEventListener("click", handlePostActions);
 // Captura cualquier evento click sobre un boton con la clase btn-action en la ventana modal.
 postContainer.addEventListener("click", handlePostActions);
 
-// Función que maneja las acciones dentro de un post.
-async function handlePostActions(e) {
-    // Obtiene el elemento btn-action.
-    const btnAction = e.target.closest(".btn-action");
-    // Válida que se haya dado click sobre un btn-action.
-    if (!btnAction) return;
-    // Obtiene el post sobre el que se hizo click.
-    const postCard = e.target.closest(".post-card");
-    // Obtiene el identificador del post.
-    const postId = parseInt(postCard.dataset.postId);
-    // Obtiene el nombre de la acción.
-    const action = btnAction.dataset.action;
-    // Condicional para válidar el tipo de acción.
-    switch (action) {
-        case "delete":
-            // Llamado a función que maneja como se elimina un post.
-            await handleDelete(postId);
-            // Llamado a la función que carga los posts.
-            await loadPosts();
-            // Función de comments para validar si se está en una ventana modal.
-            await refreshModalPost(postId);
-            break;
-        case "like":
-            // Llamado a función que maneja un like dado a un post.
-            await handleLike(postId);
-            // Llamado a la función que carga los posts.
-            await loadPosts();
-            // Función de comments para validar si se está en una ventana modal.
-            await refreshModalPost(postId);
-            break;
-        case "share":
-            // Llamado a función que comparte la publicación.
-            await handleShare(postId);
-            break;
-        case "comments":
-            // Llamado a función que muestra los comentarios.
-            await handleComments(postId);
-            break;
-
-        default:
-            console.log("Acción no reconocida");
-    }
-}
-
 // Captura cualquier evento click sobre un boton con la clase btn-action.
 commentsFeed.addEventListener("click", handleModalActions);
 
