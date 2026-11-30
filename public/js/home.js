@@ -35,13 +35,9 @@ const postContainer = document.getElementById("post__container");
 const commentsFeed = document.getElementById("comments__feed");
 // Elemento html que tiene el contenido del comentario.
 const textoComentario = document.getElementById("texto_comentario");
-// Elemento html que envía la petición al BackEnd para crear un comentario.
-const commentSend = document.getElementById("comment__send");
 
 // Elemento que muestra la información del comentario al que se responde.
 const replyInfo = document.querySelector(".comment__reply-info");
-// Nombre de usuario cuando se esta respondiendo.
-const replyUsername = document.getElementById("reply-username");
 // Botón de cancelar para los comentarios.
 const replyCancelBtn = document.getElementById("comment__reply-cancel");
 // Botón para ver el perfil de usuario.
