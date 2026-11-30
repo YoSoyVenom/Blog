@@ -1,7 +1,9 @@
-import { loadPost, renderSinglePost,  } from "./posts.js";
+import { loadPost, renderSinglePost  } from "./posts.js";
 
+// Variables global.
 let currentPostId = null;
 let replyingToCommentId = null;
+let expandedCommentId = null;
 
 // Elemento html de la ventana modal.
 const modalComments = document.getElementById("main__modal");
@@ -16,6 +18,9 @@ const btnCloseModal = document.getElementById("btn-close");
 const replyInfo = document.querySelector(".comment__reply-info");
 // Nombre de usuario cuando se esta respondiendo.
 const replyUsername = document.getElementById("reply-username");
+
+// Elemento html que tiene el contenido del comentario.
+const textoComentario = document.getElementById("texto_comentario");
 
 // Función que maneja los comentarios.
 export async function handleComments(postId) {
@@ -190,6 +195,30 @@ export function handleCommentAnswer(commentId) {
     textoComentario.focus();
 
 }
+
+// Función que maneja la carga de respuestas.
+export async function handleCommentAnswers(commentId) {
+    // Actualización de variable global.
+    expandedCommentId = commentId;
+    // Llamado a función que carga las respuestas del comentario.
+    const replies = await loadReplies(commentId);
+
+    // Buscar el hilo del comentario.
+    const thread = document
+        .querySelector(`[data-comment-id="${commentId}"]`)
+        .closest(".comment__thread");
+
+    // Obtener el contenedor de respuestas
+    const answersContainer = thread.querySelector(".comment-thread__answers");
+    answersContainer.style.display = "flex";
+
+    answersContainer.innerHTML = "";
+
+    for (const reply of replies) {
+        renderComment(answersContainer, reply);
+    }
+}
+
 
 // Función que hace la petición de crear un comentario.
 export async function createComment(e) {

@@ -5,11 +5,6 @@ import { handleComments, refreshComments, refreshModalPost, renderComment, handl
 
 // VARIABLES
 
-// Variable global.
-let currentPostId = null;
-let replyingToCommentId = null;
-let expandedCommentId = null;
-
 // Variables para el aside.
 const aside = document.getElementById("sidebar");
 const btnAsideProfile = document.getElementById("btn-profile");
@@ -385,29 +380,6 @@ async function handleCommentDelete(commentId) {
         }
     } catch (error) {
         console.error(data.message);
-    }
-}
-
-// Función que maneja la carga de respuestas.
-async function handleCommentAnswers(commentId) {
-    // Actualización de variable global.
-    expandedCommentId = commentId;
-    // Llamado a función que carga las respuestas del comentario.
-    const replies = await loadReplies(commentId);
-
-    // Buscar el hilo del comentario.
-    const thread = document
-        .querySelector(`[data-comment-id="${commentId}"]`)
-        .closest(".comment__thread");
-
-    // Obtener el contenedor de respuestas
-    const answersContainer = thread.querySelector(".comment-thread__answers");
-    answersContainer.style.display = "flex";
-
-    answersContainer.innerHTML = "";
-
-    for (const reply of replies) {
-        renderComment(answersContainer, reply);
     }
 }
 
