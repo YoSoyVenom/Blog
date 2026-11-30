@@ -108,45 +108,6 @@ async function logOut() {
     }
 }
 
-// // Evento para crear una publicación.
-// btnPublicar.addEventListener("click", createPost);
-
-// // Función para crear una publicación.
-// async function createPost(e) {
-//     // Previene que se recargue la página.
-//     e.preventDefault();
-//     const url = "/posts";
-//     // Datos que necesita el BackEnd para crear la publicación.
-//     const credenciales = {
-//         content: textoPublicacion.value
-//     };
-
-//     try {
-//         const response = await fetch(url, {
-//             method: "POST",
-//             headers: {
-//                 "Content-Type": "application/json"
-//             },
-//             credentials: "include",
-//             body: JSON.stringify(credenciales)
-//         });
-
-//         if (response.ok) {
-//             // Borra el contenido del elemento html que tiene el contenido del post.
-//             textoPublicacion.value = "";
-//             // Llamado a la función que carga los posts.
-//             await loadPosts();
-//             return;
-//         }
-
-//         const data = await response.json();
-//         console.error(data.message);
-
-//     } catch (error) {
-//         console.error(error);
-//     }
-// }
-
 // Función que carga los posts.
 async function loadPosts() {
     // URL a donde hacer la petición.
@@ -166,13 +127,6 @@ async function loadPosts() {
         console.error(error);
     }
 }
-
-// // Elemento para limpiar la publicación.
-// btnCancelar.addEventListener("click", (e) => {
-//     e.preventDefault();
-//     // Vacia el contenido de la publicación.
-//     textoPublicacion.value = "";
-// });
 
 // Captura cualquier evento click sobre un boton con la clase btn-action.
 postsFeed.addEventListener("click", handlePostActions);
