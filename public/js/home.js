@@ -320,33 +320,33 @@ commentsFeed.addEventListener("click", async (e) => {
 
 // }
 
-// Función que maneja un like dado a un comentario.
-async function handleCommentLike(commentId) {
-    const url = `/comments/${commentId}/like`;
+// // Función que maneja un like dado a un comentario.
+// async function handleCommentLike(commentId) {
+//     const url = `/comments/${commentId}/like`;
 
-    try {
-        const response = await fetch(url, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            credentials: "include"
-        });
+//     try {
+//         const response = await fetch(url, {
+//             method: "POST",
+//             headers: {
+//                 "Content-Type": "application/json"
+//             },
+//             credentials: "include"
+//         });
 
-        const data = await response.json();
+//         const data = await response.json();
 
-        if (response.status === 401) {
-            // Llamado a función base que válida la sesión del usuario.
-            await requestWithAuth();
-            // Llamar nuevamente la función si se puedo autenticar.
-            return handleCommentLike(commentId);
-        } else if (response.status == 404) {
-            console.log(data.message);
-        }
-    } catch (error) {
-        console.log(data.message);
-    }
-}
+//         if (response.status === 401) {
+//             // Llamado a función base que válida la sesión del usuario.
+//             await requestWithAuth();
+//             // Llamar nuevamente la función si se puedo autenticar.
+//             return handleCommentLike(commentId);
+//         } else if (response.status == 404) {
+//             console.log(data.message);
+//         }
+//     } catch (error) {
+//         console.log(data.message);
+//     }
+// }
 
 // Función que manejaja eliminación de comentarios.
 async function handleCommentDelete(commentId) {
