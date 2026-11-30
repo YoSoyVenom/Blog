@@ -17,6 +17,8 @@ const btnCloseModal = document.getElementById("btn-close");
 
 // Elemento que muestra la información del comentario al que se responde.
 const replyInfo = document.querySelector(".comment__reply-info");
+// Botón de cancelar para los comentarios.
+const replyCancelBtn = document.getElementById("comment__reply-cancel");
 // Nombre de usuario cuando se esta respondiendo.
 const replyUsername = document.getElementById("reply-username");
 
@@ -246,6 +248,15 @@ function handleCommentAnswer(commentId) {
     textoComentario.focus();
 
 }
+
+// Elemento para limpiar la publicación.
+replyCancelBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    // Vacia el contenido de la publicación.
+    textoComentario.value = "";
+    // Quitar la visualización de la información de respuesta.
+    replyInfo.classList.add("hidden");
+});
 
 // Función que maneja un like dado a un comentario.
 async function handleCommentLike(commentId) {

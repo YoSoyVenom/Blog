@@ -33,13 +33,6 @@ const postsFeed = document.getElementById("posts-feed");
 const postContainer = document.getElementById("post__container");
 // Elemento html que contiene los comentarios.
 const commentsFeed = document.getElementById("comments__feed");
-// Elemento html que tiene el contenido del comentario.
-const textoComentario = document.getElementById("texto_comentario");
-
-// Elemento que muestra la información del comentario al que se responde.
-const replyInfo = document.querySelector(".comment__reply-info");
-// Botón de cancelar para los comentarios.
-const replyCancelBtn = document.getElementById("comment__reply-cancel");
 // Botón para ver el perfil de usuario.
 const checkProfile = document.getElementById("sidebar__check-profile");
 
@@ -186,15 +179,6 @@ btnCancelar.addEventListener("click", (e) => {
     e.preventDefault();
     // Vacia el contenido de la publicación.
     textoPublicacion.value = "";
-});
-
-// Elemento para limpiar la publicación.
-replyCancelBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    // Vacia el contenido de la publicación.
-    textoComentario.value = "";
-    // Quitar la visualización de la información de respuesta.
-    replyInfo.classList.add("hidden");
 });
 
 // Captura cualquier evento click sobre un boton con la clase btn-action.
