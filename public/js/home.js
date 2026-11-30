@@ -1,7 +1,7 @@
 // FUNCIONES BASE.
 import { requestWithAuth } from "./base.js";
-import { renderPosts, handleLike, handleDelete, handleShare } from "./posts.js";
-import { handleComments, handleModalActions, refreshModalPost } from "./comments.js";
+import { renderPosts } from "./posts.js";
+import { handleModalActions } from "./comments.js";
 
 // VARIABLES
 
