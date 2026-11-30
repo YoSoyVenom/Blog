@@ -177,12 +177,59 @@ export async function refreshModalPost(postId){
     renderSinglePost(postContainer, post);
 }
 
+// Función que maneja las acciones dentro de la ventana modal.
+export async function handleModalActions(e) {
+    // Obtiene el botón sobre el que se hizo click.
+    const btnAction = e.target.closest(".btn-action");
 
+    // Valida que se haya hecho click sobre un botón de acción.
+    if (!btnAction) return;
 
+    // Obtiene la tarjeta del comentario.
+    const commentCard = e.target.closest(".comment__card");
 
+    // Valida que exista la tarjeta del comentario.
+    if (!commentCard) return;
+
+    // Obtiene el identificador del comentario.
+    const commentId = Number(commentCard.dataset.commentId);
+
+    // Obtiene el tipo de acción.
+    const action = btnAction.dataset.action;
+
+    // Ejecuta la acción correspondiente.
+    switch (action) {
+        case "reply":
+            // LLamado a función que manejar el boton de responder.
+            handleCommentAnswer(commentId);
+            break;
+
+        case "like":
+            // Llamado a la función que maneja dar like.
+            await handleCommentLike(commentId);
+            if (expandedCommentId) {
+                // Recarga los comentarios si son respuestas de otro.
+                return await handleCommentAnswers(expandedCommentId);
+            }
+            // Llamado a la función que refresca los comentarios en la ventana modal.
+            await refreshComments();
+            break;
+
+        case "delete":
+            console.log(commentId)
+            await handleCommentDelete(commentId);
+            break;
+
+        case "answers":
+            await handleCommentAnswers(commentId);
+            break;
+        default:
+            console.log("Acción no reconocida");
+    }
+}
 
 // Función que maneja la respuesta a un comentario.
-export function handleCommentAnswer(commentId) {
+function handleCommentAnswer(commentId) {
     // Buscar el hilo del comentario.
     const thread = document
         .querySelector(`[data-comment-id="${commentId}"]`)
@@ -264,7 +311,7 @@ async function handleCommentDelete(commentId) {
 }
 
 // Función que maneja la carga de respuestas.
-export async function handleCommentAnswers(commentId) {
+async function handleCommentAnswers(commentId) {
     // Actualización de variable global.
     expandedCommentId = commentId;
     // Llamado a función que carga las respuestas del comentario.
@@ -314,7 +361,7 @@ async function loadReplies(commentId) {
 commentSend.addEventListener("click", createComment);
 
 // Función que hace la petición de crear un comentario.
-export async function createComment(e) {
+async function createComment(e) {
     // Previene que se recargue la página.
     e.preventDefault();
     const url = "/comments";
