@@ -8,6 +8,14 @@ const textoPublicacion = document.getElementById("texto_publicacion");
 // Elemento html que borra el contenido del textarea.
 const btnCancelar = document.getElementById("main__cancelar");
 
+// posts.js
+
+let refreshPosts = null;
+
+export function configurePosts(options) {
+    refreshPosts = options.refreshPosts;
+}
+
 // Función que renderiza un post.
 export function renderPost(container, post) {
     // Objeto que almacena la fecha.
@@ -105,7 +113,7 @@ export async function handlePostActions(e) {
             // Llamado a función que maneja como se elimina un post.
             await handleDelete(postId);
             // Llamado a la función que carga los posts.
-            await loadPosts();
+            await refreshPosts();
             // Función de comments para validar si se está en una ventana modal.
             await refreshModalPost(postId);
             break;
@@ -113,7 +121,7 @@ export async function handlePostActions(e) {
             // Llamado a función que maneja un like dado a un post.
             await handleLike(postId);
             // Llamado a la función que carga los posts.
-            await loadPosts();
+            await refreshPosts();
             // Función de comments para validar si se está en una ventana modal.
             await refreshModalPost(postId);
             break;
@@ -158,7 +166,7 @@ async function createPost(e) {
             // Borra el contenido del elemento html que tiene el contenido del post.
             textoPublicacion.value = "";
             // Llamado a la función que carga los posts.
-            await loadPosts();
+            await refreshPosts();
             return;
         }
 

@@ -1,6 +1,6 @@
 // FUNCIONES BASE.
 import { requestWithAuth } from "./base.js";
-import { renderPosts } from "./posts.js";
+import { handlePostActions, configurePosts, renderPosts } from "./posts.js";
 import { handleModalActions } from "./comments.js";
 
 // VARIABLES
@@ -149,6 +149,10 @@ document.addEventListener("DOMContentLoaded", initHome);
 async function initHome() {
     // Llamado a función que carga los datos de usuario.
     await displayUserInfo();
+    // Llamado a función que funciona en posts.js.
+    configurePosts({
+        refreshPosts: loadPosts
+    });
     // Llamado a función que carga los posts.
     await loadPosts();
 }
