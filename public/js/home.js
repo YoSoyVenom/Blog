@@ -251,7 +251,10 @@ async function handlePostActions(e) {
 }
 
 // Captura cualquier evento click sobre un boton con la clase btn-action.
-commentsFeed.addEventListener("click", async (e) => {
+commentsFeed.addEventListener("click", handleModalActions);
+
+// Función que maneja las acciones dentro de la ventana modal.
+async function handleModalActions(e) {
     // Obtiene el botón sobre el que se hizo click.
     const btnAction = e.target.closest(".btn-action");
 
@@ -299,7 +302,7 @@ commentsFeed.addEventListener("click", async (e) => {
         default:
             console.log("Acción no reconocida");
     }
-});
+}
 
 // // Función que maneja la respuesta a un comentario.
 // function handleCommentAnswer(commentId) {
