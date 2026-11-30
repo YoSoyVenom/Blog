@@ -1,7 +1,7 @@
 // FUNCIONES BASE.
 import { requestWithAuth } from "./base.js";
 import { renderPosts, handleLike, handleDelete, handleShare } from "./posts.js";
-import { handleComments, refreshComments, refreshModalPost, renderComment, handleCommentAnswer } from "./comments.js";
+import { handleComments, refreshComments, refreshModalPost, renderComment, handleCommentAnswer, createComment } from "./comments.js";
 
 // VARIABLES
 
@@ -438,53 +438,53 @@ async function loadReplies(commentId) {
 
 commentSend.addEventListener("click", createComment);
 
-// Función que hace la petición de crear un comentario.
-async function createComment(e) {
-    // Previene que se recargue la página.
-    e.preventDefault();
-    const url = "/comments";
-    // Datos que necesita el BackEnd para crear la publicación.
-    const credenciales = {
-        postId: currentPostId,
-        content: textoComentario.value
-    };
+// // Función que hace la petición de crear un comentario.
+// async function createComment(e) {
+//     // Previene que se recargue la página.
+//     e.preventDefault();
+//     const url = "/comments";
+//     // Datos que necesita el BackEnd para crear la publicación.
+//     const credenciales = {
+//         postId: currentPostId,
+//         content: textoComentario.value
+//     };
 
-    // Validación para saber si se el comentario es una respuesta a otro comentario.
-    if (replyingToCommentId) {
-        // Agrega el comentario al que se responde.
-        credenciales.parentCommentId = replyingToCommentId;
-    }
+//     // Validación para saber si se el comentario es una respuesta a otro comentario.
+//     if (replyingToCommentId) {
+//         // Agrega el comentario al que se responde.
+//         credenciales.parentCommentId = replyingToCommentId;
+//     }
 
-    try {
-        const response = await fetch(url, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            credentials: "include",
-            body: JSON.stringify(credenciales)
-        });
+//     try {
+//         const response = await fetch(url, {
+//             method: "POST",
+//             headers: {
+//                 "Content-Type": "application/json"
+//             },
+//             credentials: "include",
+//             body: JSON.stringify(credenciales)
+//         });
 
-        if (response.ok) {
-            // Borra el contenido del elemento html que tiene el contenido del comentario.
-            textoComentario.value = "";
-            if (replyingToCommentId) {
-                // Llamado a la función que carga las respuestas.
-                return await handleCommentAnswers(replyingToCommentId);
-            }
+//         if (response.ok) {
+//             // Borra el contenido del elemento html que tiene el contenido del comentario.
+//             textoComentario.value = "";
+//             if (replyingToCommentId) {
+//                 // Llamado a la función que carga las respuestas.
+//                 return await handleCommentAnswers(replyingToCommentId);
+//             }
 
-            // Llamado a la función que carga los comentarios.
-            await refreshComments();
-            return;
-        }
+//             // Llamado a la función que carga los comentarios.
+//             await refreshComments();
+//             return;
+//         }
 
-        const data = await response.json();
-        console.error(data.message);
+//         const data = await response.json();
+//         console.error(data.message);
 
-    } catch (error) {
-        console.error(error);
-    }
-}
+//     } catch (error) {
+//         console.error(error);
+//     }
+// }
 
 // Función que carga el perfil del usuario.
 checkProfile.addEventListener("click", (e) => {

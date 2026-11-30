@@ -190,3 +190,51 @@ export function handleCommentAnswer(commentId) {
     textoComentario.focus();
 
 }
+
+// Función que hace la petición de crear un comentario.
+export async function createComment(e) {
+    // Previene que se recargue la página.
+    e.preventDefault();
+    const url = "/comments";
+    // Datos que necesita el BackEnd para crear la publicación.
+    const credenciales = {
+        postId: currentPostId,
+        content: textoComentario.value
+    };
+
+    // Validación para saber si se el comentario es una respuesta a otro comentario.
+    if (replyingToCommentId) {
+        // Agrega el comentario al que se responde.
+        credenciales.parentCommentId = replyingToCommentId;
+    }
+
+    try {
+        const response = await fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify(credenciales)
+        });
+
+        if (response.ok) {
+            // Borra el contenido del elemento html que tiene el contenido del comentario.
+            textoComentario.value = "";
+            if (replyingToCommentId) {
+                // Llamado a la función que carga las respuestas.
+                return await handleCommentAnswers(replyingToCommentId);
+            }
+
+            // Llamado a la función que carga los comentarios.
+            await refreshComments();
+            return;
+        }
+
+        const data = await response.json();
+        console.error(data.message);
+
+    } catch (error) {
+        console.error(error);
+    }
+}
