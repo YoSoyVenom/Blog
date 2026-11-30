@@ -1,3 +1,4 @@
+import { requestWithAuth } from "./base.js";
 import { loadPost, renderSinglePost  } from "./posts.js";
 
 // Variables global.
