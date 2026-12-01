@@ -161,7 +161,7 @@ async function createPost(e) {
             // Borra el contenido del elemento html que tiene el contenido del post.
             textoPublicacion.value = "";
             // Llamado a la función que carga los posts.
-            await refreshPosts();
+            await loadPosts();
             return;
         }
 
