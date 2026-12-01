@@ -19,6 +19,12 @@ const btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
 // Elemento html para cerrar sesión en resoluciones pequeñas.
 const simboloCerrarSesion = document.getElementById("simbolo-cerrar-sesion");
 
+// Elemento html para hacer publicaciones.
+const btnPublicar = document.getElementById("main__publicar");
+// Elemento html que guarda el contenido de la publicación.
+const textoPublicacion = document.getElementById("texto_publicacion");
+// Elemento html que borra el contenido del textarea.
+const btnCancelar = document.getElementById("main__cancelar");
 // Elemento html que contiene los posts.
 const postsFeed = document.getElementById("posts-feed");
 
@@ -127,6 +133,52 @@ async function loadPosts() {
         console.error(error);
     }
 }
+
+// Evento para crear una publicación.
+btnPublicar.addEventListener("click", createPost);
+
+// Función para crear una publicación.
+async function createPost(e) {
+    // Previene que se recargue la página.
+    e.preventDefault();
+    const url = "/posts";
+    // Datos que necesita el BackEnd para crear la publicación.
+    const credenciales = {
+        content: textoPublicacion.value
+    };
+
+    try {
+        const response = await fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify(credenciales)
+        });
+
+        if (response.ok) {
+            // Borra el contenido del elemento html que tiene el contenido del post.
+            textoPublicacion.value = "";
+            // Llamado a la función que carga los posts.
+            await refreshPosts();
+            return;
+        }
+
+        const data = await response.json();
+        console.error(data.message);
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+// Elemento para limpiar la publicación.
+btnCancelar.addEventListener("click", (e) => {
+    e.preventDefault();
+    // Vacia el contenido de la publicación.
+    textoPublicacion.value = "";
+});
 
 // Captura cualquier evento click sobre un boton con la clase btn-action.
 postsFeed.addEventListener("click", handlePostActions);
