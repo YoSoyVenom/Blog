@@ -1,5 +1,6 @@
 import { requestWithAuth } from "./base.js";
 import { renderPosts } from "./posts.js";
+import { handlePostActions,configurePosts } from "./posts.js";
 
 // Obtener los elementos HTML.
 const usernameObject = document.getElementById("username__field");
@@ -69,6 +70,9 @@ async function loadProfilePosts() {
     }
 }
 
+// Maneja las acciones que se realicen en un post.
+postsFeed.addEventListener("click", handlePostActions);
+
 // Inicia los datos de la página.
 document.addEventListener("DOMContentLoaded", initProfile);
 
@@ -76,6 +80,10 @@ document.addEventListener("DOMContentLoaded", initProfile);
 async function initProfile() {
     // Llamado a función que carga los datos de usuario.
     await displayProfileInfo();
+    // Llamado a función que funciona en posts.js.
+    configurePosts({
+        refreshPosts: loadProfilePosts
+    });
     // Llamado a función que carga los posts.
     await loadProfilePosts();
 }
