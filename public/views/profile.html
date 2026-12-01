@@ -30,6 +30,44 @@
             <h2 class="main__subtitle">Publicaciones</h2>
             
         </section>
+        <dialog class="main__modal main__modal-close" id="main__modal">
+            <div class="main__comments">
+                <header class="main__comments-header">
+                    <button class="main__comments-close" id="btn-close">
+                        <span class="material-symbols-outlined btn-close">arrow_back_ios</span>
+                    </button>
+                </header>
+                <section class="main__feed post__feed" id="post__container">
+
+                </section>
+                <section class="main__comments-feed" id="comments__feed">
+
+                    
+
+                </section>
+                <div class="main__comment-publicar">
+                    <div class="comment__reply-info hidden">
+                        <span>
+                            Respondiendo a <strong id="reply-username"></strong>
+                        </span>
+                    
+                        <button
+                            type="button"
+                            class="comment__reply-cancel"
+                            id="comment__reply-cancel">
+                            Cancelar
+                        </button>
+                    </div>
+
+                    <div class="comment-card__data">
+                        <textarea name="publicacion" id="texto_comentario" class="comment__text" placeholder="Escribe una publicación..." aria-label="Escribe tu comentario"></textarea>
+                        <button class="encabezado__form-buscar">
+                            <span class="material-symbols-outlined comment__send" id="comment__send">send</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </dialog>
     </main>
     <footer class="footer">
         <p class="footer__copyright"><span class="symbol">©</span> 2025 <a class="footer__link" href="mybio.html" role="link">MyBio</a> | <a class="footer__link" href="privacidad.html" role="link">Privacidad</a> | <a class="footer__link" href="terminos.html" role="link">Términos</a></p>
