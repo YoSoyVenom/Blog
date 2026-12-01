@@ -1,12 +1,17 @@
 import { requestWithAuth } from "./base.js";
-import { renderPosts } from "./posts.js";
-import { handlePostActions,configurePosts } from "./posts.js";
+import { handlePostActions, configurePosts, renderPosts } from "./posts.js";
+import { handleModalActions } from "./comments.js";
 
 // Obtener los elementos HTML.
 const usernameObject = document.getElementById("username__field");
 const emailObject = document.getElementById("email__field");
+
 // Contenedor de publicaciones.
 const postsFeed = document.getElementById("main__post");
+// Elemento html que guarda el post en la ventana modal.
+const postContainer = document.getElementById("post__container");
+// Elemento html que contiene los comentarios.
+const commentsFeed = document.getElementById("comments__feed");
 
 // Función que despliega los datos del usuario.
 async function displayProfileInfo() {
@@ -72,6 +77,11 @@ async function loadProfilePosts() {
 
 // Maneja las acciones que se realicen en un post.
 postsFeed.addEventListener("click", handlePostActions);
+// Captura cualquier evento click sobre un boton con la clase btn-action en la ventana modal.
+postContainer.addEventListener("click", handlePostActions);
+
+// Captura cualquier evento click sobre un boton con la clase btn-action.
+commentsFeed.addEventListener("click", handleModalActions);
 
 // Inicia los datos de la página.
 document.addEventListener("DOMContentLoaded", initProfile);
