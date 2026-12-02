@@ -36,6 +36,13 @@
     font-size: var(--font-size-md);
 }
 
+.post-card__message,
+.comment-card__message {
+    font-size: var(--font-size-sm);
+    margin-bottom: 10px;
+    overflow-wrap: break-word;
+}
+
 .comment__reply-cancel {
     background-color: var(--boton-principal-mobile);
     border: none;

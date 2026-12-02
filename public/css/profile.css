@@ -44,12 +44,6 @@ body {
     font-size: var(--font-size-lg);
 }
 
-.post-card__message {
-    font-size: var(--font-size-sm);
-    margin-bottom: 10px;
-    overflow-wrap: break-word;
-}
-
 .post-card__footer-actions {
     display: flex;
     gap: 20px;

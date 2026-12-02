@@ -221,13 +221,6 @@ body {
     gap: 10px;
 }
 
-.post-card__message,
-.comment-card__message {
-    font-size: var(--font-size-sm);
-    margin-bottom: 10px;
-    overflow-wrap: break-word;
-}
-
 .post-card__footer-actions,
 .comment-card__footer-actions {
     display: flex;  
