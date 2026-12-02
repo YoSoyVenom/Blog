@@ -153,9 +153,7 @@ body {
     margin-top: 20px;
 }
 
-.main__form, 
-.post-card,
-.comment__card {
+.main__form {
     background-color: var(--fondo-targetas-mobile);
 }
 
@@ -221,16 +219,6 @@ body {
     justify-content: center;
     align-items: center;
     gap: 10px;
-}
-
-.post-card,
-.comment__card {
-    display: flex;
-    align-items: flex-start;
-    border-radius: 7px;
-    box-shadow: 0px 0px 10px 0px var(--sombras);
-    padding: 7px;
-    width: 100%;
 }
 
 .post-card__photo-wrapper,
