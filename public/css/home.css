@@ -187,7 +187,7 @@ body {
     gap: 10px;
 }
 
-.main__publicar, .main__cancelar, .comment__reply-cancel {
+.main__publicar, .main__cancelar {
     background-color: var(--boton-principal-mobile);
     border: none;
     padding: 7px;
@@ -205,14 +205,12 @@ body {
     color: var(--color-texto);
 }
 
-.main__cancelar,
-.comment__reply-cancel {
+.main__cancelar {
     background-color: var(--boton-secundario-mobile);
     color: var(--color-texto);
 }
 
-.main__cancelar:hover,
-.comment__reply-cancel:hover {
+.main__cancelar:hover {
     background-color: var(--boton-principal-mobile);
     color: var(--boton-secundario-mobile);
 }

@@ -1,0 +1,22 @@
+.comment__reply-cancel {
+    background-color: var(--boton-principal-mobile);
+    border: none;
+    padding: 7px;
+    min-width: fit-content;
+    color: var(--boton-secundario-mobile);
+    outline: none;
+    border-radius: 7px;
+    font-size: var(--font-size-xs);
+    transition: background-color .3s linear, color .3s linear;
+    cursor: pointer;
+}
+
+.comment__reply-cancel {
+    background-color: var(--boton-secundario-mobile);
+    color: var(--color-texto);
+}
+
+.comment__reply-cancel:hover {
+    background-color: var(--boton-principal-mobile);
+    color: var(--boton-secundario-mobile);
+}
