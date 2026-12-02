@@ -43,12 +43,3 @@ body {
 .main__subtitle {
     font-size: var(--font-size-lg);
 }
-
-.like__symbol {
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    color: var(--boton-principal-mobile);
-}
-
-.like__symbol-active {
-    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-}

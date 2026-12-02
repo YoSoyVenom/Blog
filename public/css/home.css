@@ -221,15 +221,6 @@ body {
     gap: 10px;
 }
 
-.like__symbol {
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    color: var(--boton-principal-mobile);
-}
-
-.like__symbol-active {
-    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-}
-
 .post-card__like, 
 .comment-card__like {
     color: var(--boton-principal-mobile);
