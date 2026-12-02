@@ -44,10 +44,6 @@ body {
     font-size: var(--font-size-lg);
 }
 
-.post-card__name {
-    font-size: var(--font-size-md);
-}
-
 .post-card__message {
     font-size: var(--font-size-sm);
     margin-bottom: 10px;

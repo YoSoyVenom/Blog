@@ -31,6 +31,10 @@
     margin-bottom: 5px;
 }
 
+.post-card__name,
+.comment-card__name {
+    font-size: var(--font-size-md);
+}
 
 .comment__reply-cancel {
     background-color: var(--boton-principal-mobile);
