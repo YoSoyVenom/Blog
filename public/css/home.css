@@ -221,12 +221,6 @@ body {
     gap: 10px;
 }
 
-.post-card__footer-actions,
-.comment-card__footer-actions {
-    display: flex;  
-    gap: 20px;
-}
-
 .post-card__action-btn,
 .comment-card__action-btn {
     border: none;

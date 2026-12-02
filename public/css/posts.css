@@ -43,6 +43,12 @@
     overflow-wrap: break-word;
 }
 
+.post-card__footer-actions,
+.comment-card__footer-actions {
+    display: flex;  
+    gap: 20px;
+}
+
 .comment__reply-cancel {
     background-color: var(--boton-principal-mobile);
     border: none;

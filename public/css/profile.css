@@ -44,11 +44,6 @@ body {
     font-size: var(--font-size-lg);
 }
 
-.post-card__footer-actions {
-    display: flex;
-    gap: 20px;
-}
-
 .post-card__action-btn {
     background-color: --var(--boton-principal-mobile);
     border: none;
