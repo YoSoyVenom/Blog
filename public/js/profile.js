@@ -7,7 +7,7 @@ const usernameObject = document.getElementById("username__field");
 const emailObject = document.getElementById("email__field");
 
 // Contenedor de publicaciones.
-const postsFeed = document.getElementById("main__post");
+const postsFeed = document.getElementById("main__posts");
 // Elemento html que guarda el post en la ventana modal.
 const postContainer = document.getElementById("post__container");
 // Elemento html que contiene los comentarios.
