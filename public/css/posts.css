@@ -18,6 +18,11 @@
     min-width: 40px;
 }
 
+.post-card__content,
+.comment-card__content {
+    width: 100%;
+}
+
 .comment__reply-cancel {
     background-color: var(--boton-principal-mobile);
     border: none;

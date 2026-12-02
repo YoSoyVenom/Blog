@@ -221,11 +221,6 @@ body {
     gap: 10px;
 }
 
-.post-card__content,
-.comment-card__content {
-    width: 100%;
-}
-
 .post-card__info,
 .comment-card__info {
     display: flex;

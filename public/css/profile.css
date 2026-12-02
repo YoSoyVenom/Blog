@@ -44,10 +44,6 @@ body {
     font-size: var(--font-size-lg);
 }
 
-.post-card__content {
-    width: 100%;
-}
-
 .post-card__info {
     display: flex;
     align-items: center;
