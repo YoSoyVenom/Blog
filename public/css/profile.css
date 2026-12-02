@@ -48,10 +48,6 @@ body {
     width: 100%;
 }
 
-.post-card__photo-wrapper {
-    min-width: 40px;
-}
-
 .post-card__info {
     display: flex;
     align-items: center;

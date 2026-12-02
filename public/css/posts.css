@@ -13,6 +13,11 @@
     background-color: var(--fondo-targetas-mobile);
 }
 
+.post-card__photo-wrapper,
+.comment-card__photo-wrapper {
+    min-width: 40px;
+}
+
 .comment__reply-cancel {
     background-color: var(--boton-principal-mobile);
     border: none;
