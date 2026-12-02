@@ -44,12 +44,6 @@ body {
     font-size: var(--font-size-lg);
 }
 
-.post-card__action-btn {
-    background-color: --var(--boton-principal-mobile);
-    border: none;
-    cursor: pointer;
-}
-
 .like__symbol {
     font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
     color: var(--boton-principal-mobile);

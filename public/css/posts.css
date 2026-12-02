@@ -49,6 +49,16 @@
     gap: 20px;
 }
 
+.post-card__action-btn,
+.comment-card__action-btn {
+    border: none;
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    gap: 3px;
+    cursor: pointer;
+}
+
 .comment__reply-cancel {
     background-color: var(--boton-principal-mobile);
     border: none;

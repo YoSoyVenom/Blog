@@ -221,16 +221,6 @@ body {
     gap: 10px;
 }
 
-.post-card__action-btn,
-.comment-card__action-btn {
-    border: none;
-    display: flex;
-    align-items: center;
-    background-color: #ffffff;
-    gap: 3px;
-    cursor: pointer;
-}
-
 .like__symbol {
     font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
     color: var(--boton-principal-mobile);
