@@ -44,13 +44,6 @@ body {
     font-size: var(--font-size-lg);
 }
 
-.post-card__info {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 5px;
-}
-
 .post-card__name {
     font-size: var(--font-size-md);
 }
