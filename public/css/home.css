@@ -221,12 +221,6 @@ body {
     gap: 10px;
 }
 
-.post-card__like, 
-.comment-card__like {
-    color: var(--boton-principal-mobile);
-    font-size: var(--font-size-xxs);
-}
-
 /* MAIN SECTION ENDS */
 
 /* ASIDE STYLES */
