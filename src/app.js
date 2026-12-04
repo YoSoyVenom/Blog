@@ -15,6 +15,7 @@ const { commentsRouter } = require("./routes/commentsRouter");
 const { profileRouter } = require("./routes/profileRouter");
 const { privacyRouter } = require("./routes/privacyRouter");
 const { termsRouter } = require("./routes/termsRouter");
+const { aboutRouter } = require("./routes/aboutRouter");
 
 app.use(express.urlencoded({ extended: true }));
 
@@ -58,5 +59,8 @@ app.use("/privacy", privacyRouter);
 
 // TERMS.
 app.use("/terms", termsRouter);
+
+// ABOUT.
+app.use("/about", aboutRouter);
 
 module.exports = app;

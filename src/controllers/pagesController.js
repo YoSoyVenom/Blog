@@ -12,7 +12,14 @@ function getTerms(req, res) {
     res.sendFile(path.join(__dirname, "..", "..", "public", "views", "terms.html" ));
 }
 
+// Función que carga la página de about us.
+function getAbout(req, res) {
+    // Se sirve el archivo about.html.
+    res.sendFile(path.join(__dirname, "..", "..", "public", "views", "about.html" ));
+}
+
 module.exports = {
     getPrivacy,
-    getTerms
+    getTerms, 
+    getAbout
 }
