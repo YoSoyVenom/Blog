@@ -32,8 +32,6 @@ const postsFeed = document.getElementById("posts-feed");
 const postContainer = document.getElementById("post__container");
 // Elemento html que contiene los comentarios.
 const commentsFeed = document.getElementById("comments__feed");
-// Botón para ver el perfil de usuario.
-const checkProfile = document.getElementById("sidebar__check-profile");
 
 // Función que ajusta el estilo de acuerdo a la resolución.
 function adjustClassByResolution() {
@@ -187,12 +185,6 @@ postContainer.addEventListener("click", handlePostActions);
 
 // Captura cualquier evento click sobre un boton con la clase btn-action.
 commentsFeed.addEventListener("click", handleModalActions);
-
-// Función que carga el perfil del usuario.
-checkProfile.addEventListener("click", (e) => {
-    // Redirige a la página de perfil.
-    window.location.href = "/profile";
-})
 
 // Funciones que se cargan después de que el html está cargado.
 document.addEventListener("DOMContentLoaded", initHome);
