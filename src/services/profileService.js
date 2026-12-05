@@ -5,7 +5,7 @@ const pool = require("../config/db_config");
 async function getDataProfile(userId) {
     // Query para obtener los datos de la base de datos.
     const query = `
-        SELECT username, email FROM users 
+        SELECT username, email, bio FROM users 
         WHERE user_id = $1;
     `;
     // Resultados de la base de datos.

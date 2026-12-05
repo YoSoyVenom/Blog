@@ -18,8 +18,9 @@ body {
     background-color: var(--color-menu);
     padding: 10px;
     border-radius: 50%;
-    text-align: center;
     display: flex;
+    justify-content: center;
+    align-items: center;
     flex-direction: column;
     gap: 8px;
 }
@@ -31,6 +32,15 @@ body {
 .main__mail {
     color: var(--boton-principal-mobile);
     font-size: var(--font-size-md);
+}
+
+.main__mybio {
+    color: var(--color-texto);
+    font-size: var(--font-size-md);
+    font-family: cursive, sans-serif;
+    margin-bottom: 25px;
+    max-width: 70%;
+    text-align: center;
 }
 
 .main__posts {

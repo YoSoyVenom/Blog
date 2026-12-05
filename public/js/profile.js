@@ -5,6 +5,7 @@ import { handleModalActions } from "./comments.js";
 // Obtener los elementos HTML.
 const usernameObject = document.getElementById("username__field");
 const emailObject = document.getElementById("email__field");
+const myBioObject = document.getElementById("main-mybio");
 
 // Contenedor de publicaciones.
 const postsFeed = document.getElementById("main__posts");
@@ -33,6 +34,8 @@ async function displayProfileInfo() {
             usernameObject.innerText = data[0].username;
             // Muestra el email en el html.
             emailObject.innerText = data[0].email;
+            // Muestra la biografia en el html.
+            myBioObject.innerText = data[0].bio;
         } else if (response.status === 401) {
             // Función que válida que el usuario tenga sesión.
             await requestWithAuth();
