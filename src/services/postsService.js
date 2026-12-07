@@ -99,10 +99,35 @@ async function getPost(userId, postId) {
     return result.rows[0];
 }
 
+async function getTrendingPosts() {
+    const query = `
+        SELECT
+            posts.post_id,
+            users.username,
+            COUNT(likes.like_id) AS total_likes
+        FROM posts
+        JOIN users
+            ON users.user_id = posts.user_id
+        LEFT JOIN likes
+            ON likes.post_id = posts.post_id
+        GROUP BY
+            posts.post_id,
+            users.username,
+            posts.content_text
+        ORDER BY total_likes DESC
+        LIMIT 3;
+    `;
+
+    const result = await pool.query(query);
+
+    return result.rows[0];
+}
+
 module.exports = {
     createPost,
     getPosts,
     deletePost,
     getContentPost,
-    getPost
+    getPost,
+    getTrendingPosts
 }
