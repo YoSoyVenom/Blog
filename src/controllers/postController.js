@@ -99,7 +99,7 @@ async function getPostController(req, res) {
     }
 }
 
-async function getTrendingsController(req, res) {
+async function getTrendingController(req, res) {
     try {
         const trendings = await getTrendingPosts();
 
@@ -116,5 +116,5 @@ module.exports = {
     toggleLikeController,
     sharePostController,
     getPostController,
-    getTrendingsController
+    getTrendingController
 }
