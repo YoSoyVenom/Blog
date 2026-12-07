@@ -99,12 +99,16 @@ async function getPostController(req, res) {
     }
 }
 
+// Controller que responde al FrontEnd.
 async function getTrendingController(req, res) {
     try {
+        // Llamado a función service que carga las tendencias.
         const trendings = await getTrendingPosts();
 
+        // Respuesta al FrontEnd.
         return res.status(200).json(trendings);
     } catch (error) {
+        // Manejo de errores.
         return res.status(500).json({ message: error.message });
     }
 }

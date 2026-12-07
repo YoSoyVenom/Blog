@@ -99,7 +99,9 @@ async function getPost(userId, postId) {
     return result.rows[0];
 }
 
+// Servuce que obtiene las tendencias.
 async function getTrendingPosts() {
+    // Query para la DB.
     const query = `
         SELECT
             posts.post_id,
@@ -120,6 +122,7 @@ async function getTrendingPosts() {
 
     const result = await pool.query(query);
 
+    // Tendencias.
     return result.rows[0];
 }
 
