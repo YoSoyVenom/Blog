@@ -1,5 +1,5 @@
 const { findLike, deleteLike, createLike } = require("../services/likesService");
-const { createPost, getPosts, deletePost, getContentPost, getPost } = require("../services/postsService");
+const { createPost, getPosts, deletePost, getContentPost, getPost, getTrendingPosts } = require("../services/postsService");
 
 async function createPostController(req, res) {
     try {
@@ -99,11 +99,22 @@ async function getPostController(req, res) {
     }
 }
 
+async function getTrendingsController(req, res) {
+    try {
+        const trendings = await getTrendingPosts();
+
+        return res.status(200).json(trendings);
+    } catch (error) {
+        return res.status(500).json({ message: error.message });
+    }
+}
+
 module.exports = {
     createPostController,
     getPostsController,
     deletePostController,
     toggleLikeController,
     sharePostController,
-    getPostController
+    getPostController,
+    getTrendingsController
 }
