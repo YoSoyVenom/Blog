@@ -114,8 +114,7 @@ async function getTrendingPosts() {
             ON likes.post_id = posts.post_id
         GROUP BY
             posts.post_id,
-            users.username,
-            posts.content_text
+            users.username
         ORDER BY total_likes DESC
         LIMIT 3;
     `;
@@ -123,7 +122,7 @@ async function getTrendingPosts() {
     const result = await pool.query(query);
 
     // Tendencias.
-    return result.rows[0];
+    return result.rows;
 }
 
 module.exports = {

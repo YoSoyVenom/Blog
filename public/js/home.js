@@ -33,6 +33,9 @@ const postContainer = document.getElementById("post__container");
 // Elemento html que contiene los comentarios.
 const commentsFeed = document.getElementById("comments__feed");
 
+// Elemento html que contiene a las tendecias.
+const listTrendings = document.getElementById("sidebar__list");
+
 // Función que ajusta el estilo de acuerdo a la resolución.
 function adjustClassByResolution() {
     // Obtiene el ancho de la pantalla del dispositivo usado.
@@ -186,6 +189,70 @@ postContainer.addEventListener("click", handlePostActions);
 // Captura cualquier evento click sobre un boton con la clase btn-action.
 commentsFeed.addEventListener("click", handleModalActions);
 
+// Función que carga las tendencias.
+async function loadTrending() {
+    // URL del BackEnd.
+    const url = "/posts/trending";
+
+    try {
+        const response = await fetch(url, {
+            method: "GET",
+        });
+
+        const tendencias = await response.json();
+
+        console.log(tendencias);
+
+        renderTrending(tendencias);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+// Función que renderiza las tendencias.
+function renderTrending(tendencias) {
+    listTrendings.innerHTML = "";
+
+    for (const tendencia of tendencias) {
+        listTrendings.innerHTML += `
+            <li class="sidebar__item">
+                <button
+                    class="sidebar__trend"
+                    data-post-id="${tendencia.post_id}">
+                    ${tendencia.username} · ${tendencia.total_likes} likes
+                </button>
+            </li>
+        `;
+    }
+}
+
+// Función que lee los eventos del contenedor de tendencias.
+listTrendings.addEventListener("click", (e) => {
+
+    const button = e.target.closest(".sidebar__trend");
+
+    if (!button) return;
+
+    const postId = button.dataset.postId;
+
+    const post = document.querySelector(
+        `[data-post-id="${postId}"]`
+    );
+
+    if (!post) return;
+
+    post.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    post.classList.add("post-highlight");
+
+    setTimeout(() => {
+        post.classList.remove("post-highlight");
+    }, 2000);
+});
+
 // Funciones que se cargan después de que el html está cargado.
 document.addEventListener("DOMContentLoaded", initHome);
 
@@ -199,4 +266,6 @@ async function initHome() {
     });
     // Llamado a función que carga los posts.
     await loadPosts();
+    // Llamado a función que carga las tendencias.
+    await loadTrending();
 }

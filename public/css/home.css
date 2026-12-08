@@ -319,9 +319,31 @@ body {
     gap: 6px;
     padding-left: 20px;
 }
-.sidebar__item > a {
-    text-decoration: none;
+
+.sidebar__item {
+    cursor: pointer;
+}
+
+.sidebar__trend {
+    border: none;
+    background-color: var(--fondo-targetas-mobile);
+    font-size: 15px;
+    cursor: pointer;
     color: var(--color-texto);
+}
+
+.post-highlight {
+    animation: highlight 2s ease;
+}
+
+@keyframes highlight {
+    0% {
+        background-color: #fff4b3;
+    }
+
+    100% {
+        background-color: white;
+    }
 }
 
 /* ASIDE STYLES ENDS */

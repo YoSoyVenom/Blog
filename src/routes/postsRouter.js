@@ -11,6 +11,9 @@ postsRouter.post("/", requireAuth, validateMiddleware(validatePost), createPostC
 // OBTENER POSTS (GET)
 postsRouter.get("/", requireAuth, getPostsController);
 
+// OBTENER LAS TENDENCIAS.
+postsRouter.get("/trending", getTrendingController);
+
 // ELIMINAR POST (DELETE)
 postsRouter.delete("/", requireAuth, deletePostController);
 
@@ -22,9 +25,6 @@ postsRouter.post("/:post_id/share", sharePostController);
 
 // OBTENER POST PARA COMMENTS (POST)
 postsRouter.get("/:post_id", requireAuth, getPostController);
-
-// OBTENER LAS TENDENCIAS.
-postsRouter.get("/trending", getTrendingController);
 
 module.exports = {
     postsRouter
