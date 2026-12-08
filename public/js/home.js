@@ -199,20 +199,23 @@ async function loadTrending() {
             method: "GET",
         });
 
+        // Tendencias del feed.
         const tendencias = await response.json();
 
-        console.log(tendencias);
-
+        // Mostrar las tendecias.
         renderTrending(tendencias);
     } catch (error) {
+        // Manejo de error.
         console.log(error);
     }
 }
 
 // Función que renderiza las tendencias.
 function renderTrending(tendencias) {
+    // Limpia el código html.
     listTrendings.innerHTML = "";
 
+    // Agrega las tendencias en orden.
     for (const tendencia of tendencias) {
         listTrendings.innerHTML += `
             <li class="sidebar__item">
@@ -228,24 +231,28 @@ function renderTrending(tendencias) {
 
 // Función que lee los eventos del contenedor de tendencias.
 listTrendings.addEventListener("click", (e) => {
-
+    // Función que obtiene el botón al que se le dió click.
     const button = e.target.closest(".sidebar__trend");
 
     if (!button) return;
 
+    // postID de la tendencia.
     const postId = button.dataset.postId;
 
+    // Selecciona el post del html.
     const post = document.querySelector(
         `[data-post-id="${postId}"]`
     );
 
     if (!post) return;
 
+    // Va a donde esté el post.
     post.scrollIntoView({
         behavior: "smooth",
         block: "center"
     });
 
+    // Estilos para que se vea claramente cual es el post tendencia.
     post.classList.add("post-highlight");
 
     setTimeout(() => {
@@ -256,13 +263,23 @@ listTrendings.addEventListener("click", (e) => {
 // Funciones que se cargan después de que el html está cargado.
 document.addEventListener("DOMContentLoaded", initHome);
 
+// Función para refrescar después de una acción en los posts.
+async function refreshHome() {
+    // Ejecuta todas las funciones.
+    await Promise.all([
+        loadPosts(),
+        loadTrending(),
+        // loadRecommendations()
+    ]);
+}
+
 // Función que inicializa la página.
 async function initHome() {
     // Llamado a función que carga los datos de usuario.
     await displayUserInfo();
     // Llamado a función que funciona en posts.js.
     configurePosts({
-        refreshPosts: loadPosts
+        refreshPosts: refreshHome
     });
     // Llamado a función que carga los posts.
     await loadPosts();
