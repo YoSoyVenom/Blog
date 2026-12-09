@@ -1,5 +1,5 @@
 // Función service que valida que el usuario exista en la base de datos.
-const { findUserById } = require("../services/userService");
+const { findUserById, getRecommendations } = require("../services/userService");
 const { getDataProfile } = require("../services/profileService");
 
 // Función que carga el nombre de usuario.
@@ -39,8 +39,26 @@ async function loadDataProfile(req, res) {
     }
 }
 
+// Función que obtiene las recomendaciones.
+async function getRecommendationsController(req, res) {
+    try {
+        // Id del usuario.
+        const userId = req.user.user_id;
+
+        // Obtiene las recomendaciones.
+        const recommendations = await getRecommendations(userId);
+
+        // Responde al FrontEnd.
+        res.status(200).json(recommendations);
+    } catch (error) {
+        // Manejo de errores.
+        res.status(500).json({ message: error.message });
+    }
+}
+
 // Exporta las funciones.
 module.exports = {
     loadUserData,
-    loadDataProfile
+    loadDataProfile,
+    getRecommendationsController
 }
