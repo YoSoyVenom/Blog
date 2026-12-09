@@ -1,5 +1,11 @@
 const path = require("path");
 
+// Función que carga la página principal.
+function loadHome(req, res) {
+    // Se sirve el archivo home que es el archivo html principal.
+    res.sendFile(path.join(__dirname, "..", "..", "public", "views", "home.html" ));
+}
+
 // Función que carga la página de privacidad.
 function getPrivacy(req, res) {
     // Se sirve el archivo privacy.html.
@@ -21,5 +27,6 @@ function getAbout(req, res) {
 module.exports = {
     getPrivacy,
     getTerms, 
-    getAbout
+    getAbout,
+    loadHome
 }
