@@ -43,13 +43,13 @@ async function loadDataProfile(req, res) {
 async function getRecommendationsController(req, res) {
     try {
         // Id del usuario.
-        const userId = req.user.user_id;
+        const userId = req.user.id;
 
         // Obtiene las recomendaciones.
         const recommendations = await getRecommendations(userId);
 
         // Responde al FrontEnd.
-        res.status(200).json(recommendations);
+        return res.status(200).json(recommendations);
     } catch (error) {
         // Manejo de errores.
         res.status(500).json({ message: error.message });

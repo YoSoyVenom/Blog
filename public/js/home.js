@@ -34,7 +34,9 @@ const postContainer = document.getElementById("post__container");
 const commentsFeed = document.getElementById("comments__feed");
 
 // Elemento html que contiene a las tendecias.
-const listTrendings = document.getElementById("sidebar__list");
+const listTrendings = document.getElementById("sidebar__list-tendings");
+// Elemento html que contiene las recomendaciones.
+const listRecommendations = document.getElementById("sidebar__list-recommendations")
 
 // Función que ajusta el estilo de acuerdo a la resolución.
 function adjustClassByResolution() {
@@ -260,6 +262,46 @@ listTrendings.addEventListener("click", (e) => {
     }, 2000);
 });
 
+// Función que carga las recomendaciones.
+async function loadRecommendations() {
+    // URL del BackEnd.
+    const url = "/home/recommendations";
+
+    try {
+        const response = await fetch(url, {
+            method: "GET",
+        });
+
+        // Tendencias del feed.
+        const recomendaciones = await response.json();
+
+        // Mostrar las tendecias.
+        renderRecomendaciones(recomendaciones);
+    } catch (error) {
+        // Manejo de error.
+        console.log(error);
+    }
+}
+
+// Función que renderiza las recomendaciones.
+function renderRecomendaciones(recomendaciones) {
+    // Limpia el código html.
+    listRecommendations.innerHTML = "";
+
+    // Agrega las tendencias en orden.
+    for (const recomendacion of recomendaciones) {
+        listRecommendations.innerHTML += `
+            <li>
+                <button
+                    class="sidebar__recommendation"
+                    data-user-id="${recomendacion.user_id}">
+                    ${recomendacion.username}
+                </button>
+            </li>
+        `;
+    }
+}
+
 // Funciones que se cargan después de que el html está cargado.
 document.addEventListener("DOMContentLoaded", initHome);
 
@@ -269,7 +311,6 @@ async function refreshHome() {
     await Promise.all([
         loadPosts(),
         loadTrending(),
-        // loadRecommendations()
     ]);
 }
 
@@ -285,4 +326,5 @@ async function initHome() {
     await loadPosts();
     // Llamado a función que carga las tendencias.
     await loadTrending();
+    await loadRecommendations()
 }
