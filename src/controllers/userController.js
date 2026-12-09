@@ -1,5 +1,6 @@
 // Función service que valida que el usuario exista en la base de datos.
 const { findUserById } = require("../services/userService");
+const { getDataProfile } = require("../services/profileService");
 
 // Función que carga el nombre de usuario.
 async function loadUserData(req, res) {
@@ -20,7 +21,26 @@ async function loadUserData(req, res) {
     });
 }
 
+// Función que obtiene los datos de perfil.
+async function loadDataProfile(req, res) {
+    try {
+        // ID del usuario.
+        const userId = req.user.id;
+
+        // Obtener los datos de perfil.
+        const userData = await getDataProfile(userId);
+
+        // Devuelve los datos de perfil.
+        return res.status(200).json(userData);
+
+    } catch (error) {
+        // Manejo de error.
+        return res.status(500).json(error.message);
+    }
+}
+
 // Exporta las funciones.
 module.exports = {
-    loadUserData
+    loadUserData,
+    loadDataProfile
 }

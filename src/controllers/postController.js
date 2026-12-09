@@ -1,5 +1,7 @@
 const { findLike, deleteLike, createLike } = require("../services/likesService");
 const { createPost, getPosts, deletePost, getContentPost, getPost, getTrendingPosts } = require("../services/postsService");
+// Importación del módulo path.
+const { getProfilePosts } = require("../services/profileService");
 
 async function createPostController(req, res) {
     try {
@@ -113,6 +115,23 @@ async function getTrendingController(req, res) {
     }
 }
 
+// Función que obtiene los posts del perfil.
+async function loadPostsProfile(req, res) {
+    try {
+        // ID del usuario.
+        const userId = req.user.id;
+
+        // Obtener los posts del perfil.
+        const userPosts = await getProfilePosts(userId);
+        
+        // Devuelve los posts del usuario.
+        return res.status(200).json(userPosts);
+    } catch (error) {
+        // Manejo de error.
+        return res.status(500).json(error.message);
+    }
+}
+
 module.exports = {
     createPostController,
     getPostsController,
@@ -120,5 +139,6 @@ module.exports = {
     toggleLikeController,
     sharePostController,
     getPostController,
-    getTrendingController
+    getTrendingController,
+    loadPostsProfile
 }
