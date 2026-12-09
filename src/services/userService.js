@@ -48,8 +48,36 @@ async function createUser(userData) {
     return result.rows[0].user_id;
 }
 
+// Función que obtiene las recomendaciones.
+async function getRecommendations(userId) {
+    // Query para la DB.
+    const query = `
+        SELECT 
+            u.user_id,
+            u.username,
+            COUNT(l.like_id) AS total_likes
+        FROM users u
+        JOIN posts p
+            ON u.user_id = p.user_id
+        LEFT JOIN likes l
+            ON p.post_id = l.post_id
+        WHERE u.user_id != $1
+        GROUP BY
+            u.user_id,
+            u.username
+        ORDER BY total_likes DESC
+        LIMIT 3;
+    `;
+
+    const result = await pool.query(query, [userId]);
+
+    // Retorna las recomendaciones.
+    return result.rows;
+}
+
 module.exports = {
     findUserByEmail,
     findUserById,
-    createUser
+    createUser,
+    getRecommendations
 }

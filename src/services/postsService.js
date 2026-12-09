@@ -99,7 +99,7 @@ async function getPost(userId, postId) {
     return result.rows[0];
 }
 
-// Servuce que obtiene las tendencias.
+// Service que obtiene las tendencias.
 async function getTrendingPosts() {
     // Query para la DB.
     const query = `
