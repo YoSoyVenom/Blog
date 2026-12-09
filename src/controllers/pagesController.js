@@ -18,6 +18,13 @@ function loadLogin(req, res) {
     res.sendFile(path.join(__dirname, "..", "..", "public", "views", "login.html"));
 }
 
+// Función que carga el register.
+function loadRegister(req, res) {
+    // Sirve el archivo de register.
+    res.sendFile(path.join(__dirname, "..", "..", "public", "views", "register.html"));
+}
+
+
 // Función que carga la página de privacidad.
 function getPrivacy(req, res) {
     // Se sirve el archivo privacy.html.
@@ -42,5 +49,6 @@ module.exports = {
     getAbout,
     loadHome, 
     loadProfile, 
-    loadLogin
+    loadLogin,
+    loadRegister
 }
