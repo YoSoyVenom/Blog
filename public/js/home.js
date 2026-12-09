@@ -311,6 +311,7 @@ async function refreshHome() {
     await Promise.all([
         loadPosts(),
         loadTrending(),
+        loadRecommendations()
     ]);
 }
 
@@ -326,5 +327,6 @@ async function initHome() {
     await loadPosts();
     // Llamado a función que carga las tendencias.
     await loadTrending();
-    await loadRecommendations()
+    // Llamado a función que carga las recomendaciones.
+    await loadRecommendations();
 }
