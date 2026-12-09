@@ -6,6 +6,13 @@ function loadHome(req, res) {
     res.sendFile(path.join(__dirname, "..", "..", "public", "views", "home.html" ));
 }
 
+// Función sirve el perfil.
+function loadProfile(req, res) {
+    // Sirve el archivo de perfil.
+    res.sendFile(path.join(__dirname, "..", "..", "public", "views", "profile.html" ));
+}
+
+
 // Función que carga la página de privacidad.
 function getPrivacy(req, res) {
     // Se sirve el archivo privacy.html.
@@ -28,5 +35,6 @@ module.exports = {
     getPrivacy,
     getTerms, 
     getAbout,
-    loadHome
+    loadHome, 
+    loadProfile
 }

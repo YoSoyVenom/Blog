@@ -1,12 +1,5 @@
 // Importación del módulo path.
-const path = require("path");
 const { getDataProfile, getProfilePosts } = require("../services/profileService");
-
-// Función sirve el perfil.
-function loadProfile(req, res) {
-    // Sirve el archivo de perfil.
-    res.sendFile(path.join(__dirname, "..", "..", "public", "views", "profile.html" ));
-}
 
 // Función que obtiene los datos de perfil.
 async function loadDataProfile(req, res) {
@@ -45,7 +38,6 @@ async function loadPostsProfile(req, res) {
 
 // Exportación de las funciones.
 module.exports = {
-    loadProfile,
     loadDataProfile,
     loadPostsProfile
 }
