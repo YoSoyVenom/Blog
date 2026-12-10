@@ -16,8 +16,9 @@ const commentsFeed = document.getElementById("comments__feed");
 
 // Función que despliega los datos del usuario.
 async function displayProfileInfo() {
+    const userId = getUserIdFromUrl();
     // URL a donde hacer la petición.
-    const url = "/profile/me";
+    const url = `/profile/data/${userId}`;
 
     try {
         // Hace la petición.
@@ -76,6 +77,10 @@ async function loadProfilePosts() {
         // Manejo de error.
         console.log(error);
     }
+}
+
+function getUserIdFromUrl() {
+    return window.location.pathname.split("/").pop();
 }
 
 // Maneja las acciones que se realicen en un post.

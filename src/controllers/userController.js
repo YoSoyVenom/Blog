@@ -17,6 +17,7 @@ async function loadUserData(req, res) {
 
     // Responde al Front con el nombre de usuario.
     return res.status(200).json({
+        userId: user.user_id,
         username: user.username
     });
 }
@@ -25,7 +26,7 @@ async function loadUserData(req, res) {
 async function loadDataProfile(req, res) {
     try {
         // ID del usuario.
-        const userId = req.user.id;
+        const userId = req.params.userId;
 
         // Obtener los datos de perfil.
         const userData = await getDataProfile(userId);

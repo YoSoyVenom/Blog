@@ -13,6 +13,8 @@ const headerHeight = header.offsetHeight;
 
 // Elemento html que contiene el nombre de usuario.
 const usernameObject = document.getElementById("sidebar__username");
+// Elemento html que contiene el id del usuario para ver el perfil.
+const checkProfile = document.getElementById("sidebar__check-profile");
 
 // Elemento html para cerrar sesión en resoluciones grandes.
 const btnCerrarSesion = document.getElementById("btn-cerrar-sesion");
@@ -76,6 +78,8 @@ export async function displayUserInfo() {
         if (response.ok) {
             // Muestra el nombre de usuario en el html.
             usernameObject.innerText = data.username;
+            // Agrega el id al boton de ver perfil.
+            checkProfile.href = `/profile/${data.userId}`;
         } else if (response.status === 401) {
             // Función que válida que el usuario tenga sesión.
             await requestWithAuth();
