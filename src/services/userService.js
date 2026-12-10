@@ -48,6 +48,20 @@ async function createUser(userData) {
     return result.rows[0].user_id;
 }
 
+// Función que obtiene los datos del perfil de la base de datos.
+async function getDataProfile(userId) {
+    // Query para obtener los datos de la base de datos.
+    const query = `
+        SELECT username, email, bio FROM users 
+        WHERE user_id = $1;
+    `;
+    // Resultados de la base de datos.
+    const result = await pool.query(query, [userId]);
+
+    // Retorna las filas obtenidas de la base de datos.
+    return result.rows;
+}
+
 // Función que obtiene las recomendaciones.
 async function getRecommendations(userId) {
     // Query para la DB.
@@ -79,5 +93,6 @@ module.exports = {
     findUserByEmail,
     findUserById,
     createUser,
+    getDataProfile,
     getRecommendations
 }

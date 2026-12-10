@@ -1,6 +1,6 @@
 // Función service que valida que el usuario exista en la base de datos.
 const { findUserById, getRecommendations } = require("../services/userService");
-const { getDataProfile } = require("../services/profileService");
+const { getDataProfile } = require("../services/userService");
 
 // Función que carga el nombre de usuario.
 async function loadUserData(req, res) {

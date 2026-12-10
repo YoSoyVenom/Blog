@@ -1,7 +1,5 @@
 const { findLike, deleteLike, createLike } = require("../services/likesService");
-const { createPost, getPosts, deletePost, getContentPost, getPost, getTrendingPosts } = require("../services/postsService");
-// Importación del módulo path.
-const { getProfilePosts } = require("../services/profileService");
+const { createPost, getPosts, deletePost, getContentPost, getPost, getProfilePosts, getTrendingPosts } = require("../services/postsService");
 
 async function createPostController(req, res) {
     try {
