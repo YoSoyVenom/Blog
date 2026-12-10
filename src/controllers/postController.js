@@ -118,9 +118,10 @@ async function loadPostsProfile(req, res) {
     try {
         // ID del usuario.
         const userId = req.user.id;
+        const profileUserId = req.params.userId;
 
         // Obtener los posts del perfil.
-        const userPosts = await getProfilePosts(userId);
+        const userPosts = await getProfilePosts(userId, profileUserId);
         
         // Devuelve los posts del usuario.
         return res.status(200).json(userPosts);

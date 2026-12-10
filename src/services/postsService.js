@@ -100,7 +100,7 @@ async function getPost(userId, postId) {
 }
 
 // Función que obtiene los posts del usuario.
-async function getProfilePosts(userId) {
+async function getProfilePosts(userId, profileUserId) {
     // Query para obtener los posts de la base de datos.
     const query = `
         SELECT 
@@ -122,7 +122,7 @@ async function getProfilePosts(userId) {
             ON users.user_id = posts.user_id
         LEFT JOIN likes
             ON likes.post_id = posts.post_id
-        WHERE posts.user_id = $1
+        WHERE posts.user_id = $2
         GROUP BY
             posts.post_id,
             posts.content_text,
@@ -133,7 +133,7 @@ async function getProfilePosts(userId) {
     `;
 
     // Resultado de realizar la query.
-    const result = await pool.query(query, [userId]);
+    const result = await pool.query(query, [userId, profileUserId]);
 
     // Retorna los posts.
     return result.rows;
