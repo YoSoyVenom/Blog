@@ -12,7 +12,7 @@ const profileRouter = express.Router();
 // Ruta que sirve la página.
 profileRouter.get("/", loadProfile);
 // Ruta que carga los datos de la página profile.
-profileRouter.get("/me", requireAuth, loadDataProfile);
+profileRouter.get("/:userId", requireAuth, loadDataProfile);
 // Ruta que carga los posts de la página profile.
 profileRouter.get("/posts", requireAuth, loadPostsProfile);
 
