@@ -302,6 +302,24 @@ function renderRecomendaciones(recomendaciones) {
     }
 }
 
+// Función que maneja las acciones en las recomendaciones.
+listRecommendations.addEventListener("click", (e) => {
+    // Obtiene la recomendación.
+    const recomendacion = e.target.closest(".sidebar__recommendation");
+
+    // Si la recomendación no existe.
+    if (!recomendacion) return;
+
+    // Id del usuario recomendado.
+    const userId = recomendacion.dataset.userId;
+
+    // Si el id no se encuentra.
+    if (!userId) return;
+
+    // Redirige al perfil.
+    window.location.href(`/profile/${userId}`);
+});
+
 // Funciones que se cargan después de que el html está cargado.
 document.addEventListener("DOMContentLoaded", initHome);
 
