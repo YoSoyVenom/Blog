@@ -321,7 +321,7 @@ listRecommendations.addEventListener("click", (e) => {
     if (!userId) return;
 
     // Redirige al perfil.
-    window.location.href(`/profile/${userId}`);
+    window.location.href =`/profile/${userId}`;
 });
 
 // Funciones que se cargan después de que el html está cargado.
