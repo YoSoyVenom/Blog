@@ -38,7 +38,12 @@ const commentsFeed = document.getElementById("comments__feed");
 // Elemento html que contiene a las tendecias.
 const listTrendings = document.getElementById("sidebar__list-tendings");
 // Elemento html que contiene las recomendaciones.
-const listRecommendations = document.getElementById("sidebar__list-recommendations")
+const listRecommendations = document.getElementById("sidebar__list-recommendations");
+
+// Elemento html que contiene el texto de búsqueda.
+const textSearchInput = document.getElementById("texto-busqueda");
+// Elemento html que busca la publicación.
+const btnSearch = document.getElementById("btn-buscar");
 
 // Función que ajusta el estilo de acuerdo a la resolución.
 function adjustClassByResolution() {
@@ -90,6 +95,59 @@ export async function displayUserInfo() {
     }
     catch (error) {
         console.error(error);
+    }
+}
+
+// Evento para buscar publicaciones.
+btnSearch.addEventListener("click", handleSearch);
+
+// Función que maneja la búsqueda.
+async function handleSearch(e) {
+    // Evita que se recargue la página.
+    e.preventDefault();
+
+    // Obtiene el texto de la búsqueda.
+    const searchText = textSearchInput.value;
+
+    // Valida que tenga texto.
+    if (searchText.lenght == 0) return;
+
+    // LLama a la función que busca la publicación.
+    await searchPosts(searchText);
+}
+
+// Función que busca las publicaciones.
+async function searchPosts(searchText) {
+    // URL.
+    const url = `/posts/search?text=${encodeURIComponent(searchText)}`;
+
+    try {
+        // Respuesta del BackEnd.
+        const response = await fetch(url, {
+            method: "GET",
+            credentials: "include"
+        });
+
+        // Obtiene los posts.
+        const posts = await response.json();
+        console.log(posts)
+
+        if (posts.length !== 0) {
+            // Llama a la función que renderiza los posts.
+            renderPosts(postsFeed, posts);
+            return;
+        }
+
+        postsFeed.innerHTML = "";
+        // Crea elemento html de mensaje.
+        const notFoundMessage = document.createElement("h2");
+        // Da mensaje al elemento.
+        notFoundMessage.innerText = "No se encontraron coincidencias...";
+        // Se agrega al feed.
+        postsFeed.appendChild(notFoundMessage);
+    } catch (error) {
+        // Manejo de errores.
+        console.log(error);
     }
 }
 

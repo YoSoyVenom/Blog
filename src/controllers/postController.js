@@ -136,7 +136,7 @@ async function searchControllerPosts(req, res) {
     try {
         // Datos necesarios.
         const userId = req.user.id;
-        const { searchText } = req.body;
+        const searchText = req.query.text;
 
         // Resultados de búsqueda.
         const searchResults = await searchPosts(searchText, userId);
