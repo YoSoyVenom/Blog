@@ -130,7 +130,6 @@ async function searchPosts(searchText) {
 
         // Obtiene los posts.
         const posts = await response.json();
-        console.log(posts)
 
         if (posts.length !== 0) {
             // Llama a la función que renderiza los posts.
@@ -150,6 +149,14 @@ async function searchPosts(searchText) {
         console.log(error);
     }
 }
+
+// Función que recarga el feed después de una búsqueda.
+textSearchInput.addEventListener("search", (e) => {
+    if (e.target.value === '') {
+        // Ejecuta aquí tu función para reiniciar resultados o limpiar la búsqueda
+        loadPosts();
+    }
+});
 
 // Eventos para cerrar sesión.
 btnCerrarSesion.addEventListener("click", logOut);
