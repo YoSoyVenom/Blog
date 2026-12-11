@@ -1,5 +1,5 @@
 const { findLike, deleteLike, createLike } = require("../services/likesService");
-const { createPost, getPosts, deletePost, getContentPost, getPost, getProfilePosts, getTrendingPosts } = require("../services/postsService");
+const { createPost, getPosts, deletePost, getContentPost, getPost, getProfilePosts, getTrendingPosts, searchPosts } = require("../services/postsService");
 
 async function createPostController(req, res) {
     try {
@@ -131,6 +131,24 @@ async function loadPostsProfile(req, res) {
     }
 }
 
+// Función que obtiene las publicaciones encontradas.
+async function searchControllerPosts(req, res) {
+    try {
+        // Datos necesarios.
+        const userId = req.user.id;
+        const { searchText } = req.body;
+
+        // Resultados de búsqueda.
+        const searchResults = await searchPosts(searchText, userId);
+
+        // Respuesta al FrontEnd.
+        return res.status(200).json(searchResults);
+    } catch (error) {
+        // Manejo de errores.
+        return res.status(500).json({ message: error.message });
+    }
+}
+
 module.exports = {
     createPostController,
     getPostsController,
@@ -139,5 +157,6 @@ module.exports = {
     sharePostController,
     getPostController,
     getTrendingController,
-    loadPostsProfile
+    loadPostsProfile,
+    searchControllerPosts
 }

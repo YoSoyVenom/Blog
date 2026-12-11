@@ -1,7 +1,7 @@
 const express = require("express");
 const { requireAuth } = require("../middleware/authMiddleware");
 const { validateMiddleware } = require("../middleware/validateMiddleware");
-const { createPostController, getPostsController, deletePostController, toggleLikeController, sharePostController, getPostController, getTrendingController } = require("../controllers/postController");
+const { createPostController, getPostsController, deletePostController, toggleLikeController, sharePostController, getPostController, getTrendingController, searchControllerPosts } = require("../controllers/postController");
 const { validatePost } = require("../schemas/schemas");
 const postsRouter = express.Router();
 
@@ -27,7 +27,7 @@ postsRouter.post("/:post_id/share", sharePostController);
 postsRouter.get("/:post_id", requireAuth, getPostController);
 
 // BUSCAR.
-postsRouter.get("/:busqueda", requireAuth, )
+postsRouter.get("/:busqueda", requireAuth, searchControllerPosts);
 
 module.exports = {
     postsRouter

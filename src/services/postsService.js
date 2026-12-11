@@ -165,6 +165,48 @@ async function getTrendingPosts() {
     return result.rows;
 }
 
+// Función que busca las coincidencias de la búsqueda.
+async function searchPosts(searchText, userId) {
+    // Query para la DB.
+    const query = `
+        SELECT
+            posts.post_id,
+            posts.content_text,
+            posts.created_at,
+            users.username,
+            posts.user_id,
+            COUNT(likes.like_id) AS total_likes,
+            (posts.user_id = $2) AS can_delete,
+            EXISTS (
+                SELECT 1
+                FROM likes
+                WHERE likes.post_id = posts.post_id
+                AND likes.user_id = $2
+            ) AS is_liked
+        FROM posts
+        JOIN users
+            ON users.user_id = posts.user_id
+        LEFT JOIN likes
+            ON likes.post_id = posts.post_id
+        WHERE
+            posts.content_text ILIKE '%' || $1 || '%'
+            OR users.username ILIKE '%' || $1 || '%'
+        GROUP BY
+            posts.post_id,
+            posts.content_text,
+            posts.created_at,
+            users.username,
+            posts.user_id
+        ORDER BY posts.created_at DESC;
+    `;
+
+    // Consulta a la DB.
+    const result = await pool.query(query, [searchText, userId]);
+
+    // Retorna lo obtenido.
+    return result.rows;
+}
+
 module.exports = {
     createPost,
     getPosts,
@@ -172,5 +214,6 @@ module.exports = {
     getContentPost,
     getPost,
     getProfilePosts,
-    getTrendingPosts
+    getTrendingPosts,
+    searchPosts
 }
