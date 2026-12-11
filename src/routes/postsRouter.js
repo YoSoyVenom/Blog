@@ -26,6 +26,9 @@ postsRouter.post("/:post_id/share", sharePostController);
 // OBTENER POST PARA COMMENTS (POST)
 postsRouter.get("/:post_id", requireAuth, getPostController);
 
+// BUSCAR.
+postsRouter.get("/:busqueda", requireAuth, )
+
 module.exports = {
     postsRouter
 }
